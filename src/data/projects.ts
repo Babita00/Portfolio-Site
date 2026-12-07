@@ -2,6 +2,8 @@ import prepboxLanding from '../assets/projects/prepbox-landing.webp';
 import interviewForYouHome from '../assets/projects/interviewforyou.png';
 import grahamantraHome from '../assets/projects/grahamantra-home.webp';
 import icrPipeline from '../assets/projects/incountryrepresentative.png';
+import icrTrend from '../assets/projects/incountryrepresentative-trend.png';
+import icrOutcomes from '../assets/projects/incountryrepresentative-outcomes.png';
 import globalSathiDashboard from '../assets/projects/globalsathi.png';
 import heiNexusHome from '../assets/projects/heinexus-home.webp';
 import icaptainHome from '../assets/projects/icaptain-home.webp';
@@ -50,11 +52,11 @@ export const projects: Project[] = [
     previews: [
       {
         src: icrPipeline,
-        alt: 'In-Country Representative pipeline dashboard with filters for year, country, intake, university and stream, and stage cards from application submitted through offer, fee paid, CAS and visa granted',
+        alt: 'In-Country Representative pipeline dashboard with filters for year, country, intake, university, stream and date range, and stage tiles from application submitted through offer granted, fee paid, CAS requested and granted, to visa lodged, granted and rejected',
         caption: 'Live product: In-Country Representative application pipeline',
         address: 'incountryrepresentative.com',
-        width: 1618,
-        height: 571,
+        width: 1623,
+        height: 563,
       },
       {
         src: globalSathiDashboard,
@@ -63,6 +65,22 @@ export const projects: Project[] = [
         address: 'globalsathi.com',
         width: 1585,
         height: 721,
+      },
+      {
+        src: icrTrend,
+        alt: 'In-Country Representative monthly trend chart of applications submitted and visas granted over the last 12 months, beside cards for visa conversion rate and the largest drop-off between stages',
+        caption: 'Live product: In-Country Representative monthly trend and conversion',
+        address: 'incountryrepresentative.com',
+        width: 1585,
+        height: 467,
+      },
+      {
+        src: icrOutcomes,
+        alt: 'In-Country Representative visa outcomes donut with granted, rejected and awaiting counts, beside a bar chart of applications by intake month',
+        caption: 'Live product: In-Country Representative visa outcomes and intakes',
+        address: 'incountryrepresentative.com',
+        width: 1585,
+        height: 410,
       },
     ],
     overview:
@@ -135,7 +153,7 @@ export const projects: Project[] = [
       {
         title: 'Pipeline dashboard',
         description:
-          'Stage tiles from submitted through offer, fee paid, CAS and visa, filterable by year, country, intake, university, stream and date. Counts come from an append-only event log dated when each stage really happened.',
+          'Stage tiles from submitted through offer, fee paid, CAS and visa, filterable by year, country, intake, university, stream and date, with a monthly trend, visa conversion, the largest drop-off, visa outcomes and applications by intake. Counts come from an append-only event log dated when each stage really happened.',
       },
       {
         title: 'Chat on every application',

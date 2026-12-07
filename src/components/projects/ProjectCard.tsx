@@ -122,6 +122,9 @@ export function ProjectCard({ project, index, layout }: ProjectCardProps) {
   }
 
   if (layout === 'combined' && project.platforms) {
+    // Previews after the one-per-platform shots fill an extra row below them.
+    const extraStart = project.platforms.length;
+    const extraPreviews = project.previews.slice(extraStart);
     return (
       <article className="group" aria-labelledby={titleId}>
         <div className="grid gap-6 lg:grid-cols-12">
@@ -140,6 +143,16 @@ export function ProjectCard({ project, index, layout }: ProjectCardProps) {
             </div>
           ))}
         </div>
+        {extraPreviews.length > 0 && (
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {extraPreviews.map((preview, offset) => (
+              <div key={preview.caption}>
+                {previewLink(extraStart + offset, false, '3.4 / 1')}
+                <p className="mt-3 text-sm text-ink-muted">{preview.caption.replace(/^Live product:\s*/, '')}</p>
+              </div>
+            ))}
+          </div>
+        )}
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             {keyFacts}
