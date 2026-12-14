@@ -1,6 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import type { TimelineTrack, TimelineTrackId } from '../../types/experience';
+import { easeOut } from '../../utils/motion';
 
 interface ExperienceTimelineProps {
   tracks: TimelineTrack[];
@@ -14,7 +15,6 @@ const barStyles: Record<TimelineTrackId, string> = {
   work: 'bg-accent text-paper',
 };
 
-const ease = [0.22, 1, 0.36, 1] as const;
 /** Seconds the playhead takes to travel from the first year to today. The bars are timed against it. */
 const SWEEP = 2;
 
@@ -120,7 +120,7 @@ export function ExperienceTimeline({ tracks, activeTrack, onActiveTrackChange }:
             style={{ left: `${toPercent(year)}%` }}
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : -6 }}
-            transition={isInView ? { duration: 0.4, delay: sweepDelay(toPercent(year)), ease } : { duration: 0 }}
+            transition={isInView ? { duration: 0.4, delay: sweepDelay(toPercent(year)), ease: easeOut } : { duration: 0 }}
           >
             {year}
           </motion.span>

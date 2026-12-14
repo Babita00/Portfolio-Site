@@ -28,7 +28,7 @@ export const projects: Project[] = [
   {
     slug: 'international-education',
     title: 'In-Country Representative & Global Sathi',
-    category: 'Multi-tenant SaaS',
+    category: 'Multi-tenant SaaS / Study-abroad CRM',
     context: 'Independent build',
     tagline:
       'A multi-tenant platform for study-abroad agencies: a white-label CRM for every agency, and the head-office console that connects them all to foreign universities.',
@@ -52,6 +52,11 @@ export const projects: Project[] = [
     },
     sites: [icrSite, globalSathiSite],
     repository: uggRepository,
+    featured: {
+      summary:
+        'A white-label CRM ecosystem connecting study-abroad agencies, students and universities, alongside a centralized head-office management platform.',
+      stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Prisma'],
+    },
     previews: [
       {
         src: icrPipeline,
@@ -221,6 +226,158 @@ export const projects: Project[] = [
       '121 end-to-end access-control tests plus 121 route-coverage tests that fail any unprotected route.',
       'Removed a paid Redis dependency by moving auth state into Postgres.',
       'Every pull request that touches a frontend gets its own preview deployment.',
+    ],
+  },
+  {
+    slug: 'interview-for-you',
+    title: 'Interview For You',
+    category: 'AI interview practice',
+    context: 'Independent build',
+    tagline:
+      'Recorded video mock interviews for study-abroad credibility and visa checks, scored afterwards by an AI judge.',
+    cardSummary: 'Recorded mock visa interviews, scored 0–100 by an AI judge.',
+    role: 'Sole developer: Next.js frontend, FastAPI service, AI scoring and deployment',
+    keyFacts: [
+      { value: '15–18', label: 'timed, recorded questions per interview' },
+      { value: '0–100', label: 'readiness score from an AI judge' },
+      { value: '~460', label: 'backend tests that run offline' },
+    ],
+    highlights: [
+      'Timed, one-take video answers with a spoken-phrase liveness check',
+      'AI scoring where the model grades each skill and code computes the final score',
+      'Question selection matched to each student, using vector search over a question bank',
+    ],
+    stack: {
+      Frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Zod', 'MediaRecorder', 'Web Speech API'],
+      Backend: ['FastAPI', 'Python', 'SQLAlchemy', 'Alembic', 'Pydantic'],
+      Data: ['PostgreSQL', 'pgvector'],
+      'AI & media': ['Anthropic SDK', 'Deepgram', 'RAG'],
+      'Cloud & tooling': ['Docker', 'Fly.io', 'Cloudflare R2', 'GitHub Actions', 'pytest', 'Vitest'],
+    },
+    sites: [{ label: 'interviewforyou.com', href: 'https://interviewforyou.com', available: true }],
+    repository: uggRepository,
+    featured: {
+      summary:
+        'An AI-powered interview preparation platform where students practise recorded mock visa interviews and receive AI-generated evaluations and reports.',
+      stack: ['Next.js', 'FastAPI', 'PostgreSQL'],
+    },
+    previews: [
+      {
+        src: interviewForYouHome,
+        alt: 'Interview For You home screen with the headline “Master Your Admissions & Visa Interviews” and a button to start interview preparation',
+        caption: 'Live product: student home screen',
+        address: 'interviewforyou.com',
+        width: 1327,
+        height: 582,
+      },
+    ],
+    overview:
+      'Interview For You is a practice platform for study-abroad credibility interviews, such as the pre-CAS checks UK universities run and student-visa interviews. A student records a timed video interview built from real question patterns, and an AI judge scores it afterwards against a weighted rubric. The student gets a readiness score, feedback per skill, red flags and contradictions with their own declared facts. No AI runs while the student is answering.',
+    problem:
+      'Credibility interviews decide whether a student gets a CAS or a visa, yet most students practise by reading question lists. Real interviews are timed, recorded and allow one take. Counsellors can only mock-interview a few students a week, feedback like “be more confident” is not actionable, contradictions with the student’s own application go unnoticed, and agencies cannot see which students are ready.',
+    users: [
+      'Students who sign up on their own',
+      'Students invited by their agency from In-Country Representative',
+      'Admins who approve accounts and review recorded interviews',
+      'Agency counsellors, who invite students and read results inside the agency CRM',
+    ],
+    responsibilities: [
+      'Built the Next.js student app and admin console, and the FastAPI interview service with its own database',
+      'Designed the recorded-interview flow, the question selection and the scoring engine',
+      'Integrated speech-to-text, video storage and the AI judge behind swappable provider interfaces',
+      'Connected it to the agency CRM through server-to-server invite APIs',
+      'Deployed it with Docker on Fly.io',
+    ],
+    features: [
+      {
+        title: 'Two interview types',
+        description:
+          'University admission (up to 18 questions) and student visa (up to 15), for the UK, Australia, Canada and New Zealand. Each has its own rubric, questions and context form on the same engine.',
+      },
+      {
+        title: 'Profile set up once',
+        description:
+          'A 5-step profile records offers, fees, academics, English scores, funding and any visa refusals. It is frozen onto each interview, so answers can be checked against it.',
+      },
+      {
+        title: 'Recorded interview room',
+        description:
+          'Each question is read aloud during a prep countdown, then recording starts and stops on its own when the answer window ends. Usually one take per question.',
+      },
+      {
+        title: 'Liveness check',
+        description: 'Each interview opens with a random 3-word phrase the student must say on camera, so a pre-recorded video cannot pass.',
+      },
+      {
+        title: 'Readiness report',
+        description:
+          'A 0–100 score and band, a 1–5 score with evidence and a tip for each skill, focus areas ranked by points to recover, red flags and contradictions. Downloadable as a PDF.',
+      },
+      {
+        title: 'History and progress',
+        description: 'Past interviews and a trend chart of the readiness score and each skill over time.',
+      },
+      {
+        title: 'Admin console',
+        description:
+          'Platform stats and an interview funnel, account approval, role management, review of any recorded interview, and a switch into a student’s view.',
+      },
+      {
+        title: 'Agency invites',
+        description:
+          'Agencies invite one student or up to 20 at once from In-Country Representative, and only see results for students they invited.',
+      },
+    ],
+    frontend: [
+      'Next.js App Router with React 19 and TypeScript, using TanStack Query for server state and Zod for forms.',
+      'MediaRecorder captures each answer in the best format the browser supports, in 1-second chunks, so a crashed tab does not lose a whole answer.',
+      'The camera and microphone are opened once and held for the whole interview, and the Web Speech API reads each question aloud.',
+      'A background upload queue sends answers one at a time with progress, up to 3 retries and backoff. The interview completes only once every upload has landed.',
+      'Report, history and progress pages, with a print stylesheet for PDF export.',
+    ],
+    backend: [
+      'A separate FastAPI service in Python 3.11, with SQLAlchemy 2 async, asyncpg, Pydantic v2 and 16 Alembic migrations.',
+      'Its own accounts: argon2 password hashing, HS256 JWTs, 6-digit email verification codes and an admin approval gate.',
+      'Question selection with RAG: questions are embedded in pgvector and ranked by similarity to the student’s context, with a fallback to tag filtering if embeddings are down.',
+      'Deepgram speech-to-text with word timings for pace and filler words. Videos are stored in Cloudflare R2 and purged after 7 days, while transcripts and scores are kept.',
+      'Scoring makes one structured call to the AI judge (Kimi through the Anthropic SDK). Every AI call is logged with tokens and latency.',
+      'Server-to-server /internal routes, protected by a shared secret, let the agency CRM create and invite students.',
+      'Docker images on Fly.io, with PostgreSQL and pgvector on Neon.',
+    ],
+    decisions: [
+      {
+        challenge: 'AI scores must be reproducible and explainable.',
+        decision:
+          'The model only grades each skill from 1 to 5 with evidence. All maths (the 0–100 score, bands and focus areas) runs in code, so the same grades always give the same score.',
+      },
+      {
+        challenge: 'A pre-recorded or stand-in video should not pass.',
+        decision: 'A random 3-word phrase per session is checked against the transcript; at least 2 of the 3 words must match.',
+      },
+      {
+        challenge: 'A crash at question 15 should not lose the interview.',
+        decision:
+          'Each answer uploads in the background as soon as it is submitted. If speech-to-text fails, the video is kept and the answer is marked failed, never a server error.',
+      },
+      {
+        challenge: 'Real interviews catch answers that contradict the application.',
+        decision:
+          'The profile is frozen at the start, and the judge lists every answer that contradicts it. Contradictions are only requested when a profile exists, so none are invented.',
+      },
+      {
+        challenge: 'Memorised scripts hide how a student really performs.',
+        decision: '2–3 off-topic wildcard questions are scattered through each interview and are not scored against the rubric.',
+      },
+      {
+        challenge: 'Testing against paid AI, speech and storage services is slow and costly.',
+        decision: 'Every provider has a fake version chosen by config, so the whole system and about 460 tests run offline.',
+      },
+    ],
+    outcomes: [
+      'Live at interviewforyou.com.',
+      'About 460 backend tests that run fully offline.',
+      'The real scoring path was checked live: a full-length transcript used 3,951 of 8,000 tokens and parsed cleanly.',
+      'Agencies can invite up to 20 students at once from In-Country Representative.',
     ],
   },
   {
@@ -445,153 +602,6 @@ export const projects: Project[] = [
       'Connects 50+ education institutions.',
       '8+ modules on one multi-tenant platform.',
       'About 40% less development time for new data views after introducing the shared table layer.',
-    ],
-  },
-  {
-    slug: 'interview-for-you',
-    title: 'Interview For You',
-    category: 'AI interview practice',
-    context: 'Independent build',
-    tagline:
-      'Recorded video mock interviews for study-abroad credibility and visa checks, scored afterwards by an AI judge.',
-    cardSummary: 'Recorded mock visa interviews, scored 0–100 by an AI judge.',
-    role: 'Sole developer: Next.js frontend, FastAPI service, AI scoring and deployment',
-    keyFacts: [
-      { value: '15–18', label: 'timed, recorded questions per interview' },
-      { value: '0–100', label: 'readiness score from an AI judge' },
-      { value: '~460', label: 'backend tests that run offline' },
-    ],
-    highlights: [
-      'Timed, one-take video answers with a spoken-phrase liveness check',
-      'AI scoring where the model grades each skill and code computes the final score',
-      'Question selection matched to each student, using vector search over a question bank',
-    ],
-    stack: {
-      Frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Zod', 'MediaRecorder', 'Web Speech API'],
-      Backend: ['FastAPI', 'Python', 'SQLAlchemy', 'Alembic', 'Pydantic'],
-      Data: ['PostgreSQL', 'pgvector'],
-      'AI & media': ['Anthropic SDK', 'Deepgram', 'RAG'],
-      'Cloud & tooling': ['Docker', 'Fly.io', 'Cloudflare R2', 'GitHub Actions', 'pytest', 'Vitest'],
-    },
-    sites: [{ label: 'interviewforyou.com', href: 'https://interviewforyou.com', available: true }],
-    repository: uggRepository,
-    previews: [
-      {
-        src: interviewForYouHome,
-        alt: 'Interview For You home screen with the headline “Master Your Admissions & Visa Interviews” and a button to start interview preparation',
-        caption: 'Live product: student home screen',
-        address: 'interviewforyou.com',
-        width: 1327,
-        height: 582,
-      },
-    ],
-    overview:
-      'Interview For You is a practice platform for study-abroad credibility interviews, such as the pre-CAS checks UK universities run and student-visa interviews. A student records a timed video interview built from real question patterns, and an AI judge scores it afterwards against a weighted rubric. The student gets a readiness score, feedback per skill, red flags and contradictions with their own declared facts. No AI runs while the student is answering.',
-    problem:
-      'Credibility interviews decide whether a student gets a CAS or a visa, yet most students practise by reading question lists. Real interviews are timed, recorded and allow one take. Counsellors can only mock-interview a few students a week, feedback like “be more confident” is not actionable, contradictions with the student’s own application go unnoticed, and agencies cannot see which students are ready.',
-    users: [
-      'Students who sign up on their own',
-      'Students invited by their agency from In-Country Representative',
-      'Admins who approve accounts and review recorded interviews',
-      'Agency counsellors, who invite students and read results inside the agency CRM',
-    ],
-    responsibilities: [
-      'Built the Next.js student app and admin console, and the FastAPI interview service with its own database',
-      'Designed the recorded-interview flow, the question selection and the scoring engine',
-      'Integrated speech-to-text, video storage and the AI judge behind swappable provider interfaces',
-      'Connected it to the agency CRM through server-to-server invite APIs',
-      'Deployed it with Docker on Fly.io',
-    ],
-    features: [
-      {
-        title: 'Two interview types',
-        description:
-          'University admission (up to 18 questions) and student visa (up to 15), for the UK, Australia, Canada and New Zealand. Each has its own rubric, questions and context form on the same engine.',
-      },
-      {
-        title: 'Profile set up once',
-        description:
-          'A 5-step profile records offers, fees, academics, English scores, funding and any visa refusals. It is frozen onto each interview, so answers can be checked against it.',
-      },
-      {
-        title: 'Recorded interview room',
-        description:
-          'Each question is read aloud during a prep countdown, then recording starts and stops on its own when the answer window ends. Usually one take per question.',
-      },
-      {
-        title: 'Liveness check',
-        description: 'Each interview opens with a random 3-word phrase the student must say on camera, so a pre-recorded video cannot pass.',
-      },
-      {
-        title: 'Readiness report',
-        description:
-          'A 0–100 score and band, a 1–5 score with evidence and a tip for each skill, focus areas ranked by points to recover, red flags and contradictions. Downloadable as a PDF.',
-      },
-      {
-        title: 'History and progress',
-        description: 'Past interviews and a trend chart of the readiness score and each skill over time.',
-      },
-      {
-        title: 'Admin console',
-        description:
-          'Platform stats and an interview funnel, account approval, role management, review of any recorded interview, and a switch into a student’s view.',
-      },
-      {
-        title: 'Agency invites',
-        description:
-          'Agencies invite one student or up to 20 at once from In-Country Representative, and only see results for students they invited.',
-      },
-    ],
-    frontend: [
-      'Next.js App Router with React 19 and TypeScript, using TanStack Query for server state and Zod for forms.',
-      'MediaRecorder captures each answer in the best format the browser supports, in 1-second chunks, so a crashed tab does not lose a whole answer.',
-      'The camera and microphone are opened once and held for the whole interview, and the Web Speech API reads each question aloud.',
-      'A background upload queue sends answers one at a time with progress, up to 3 retries and backoff. The interview completes only once every upload has landed.',
-      'Report, history and progress pages, with a print stylesheet for PDF export.',
-    ],
-    backend: [
-      'A separate FastAPI service in Python 3.11, with SQLAlchemy 2 async, asyncpg, Pydantic v2 and 16 Alembic migrations.',
-      'Its own accounts: argon2 password hashing, HS256 JWTs, 6-digit email verification codes and an admin approval gate.',
-      'Question selection with RAG: questions are embedded in pgvector and ranked by similarity to the student’s context, with a fallback to tag filtering if embeddings are down.',
-      'Deepgram speech-to-text with word timings for pace and filler words. Videos are stored in Cloudflare R2 and purged after 7 days, while transcripts and scores are kept.',
-      'Scoring makes one structured call to the AI judge (Kimi through the Anthropic SDK). Every AI call is logged with tokens and latency.',
-      'Server-to-server /internal routes, protected by a shared secret, let the agency CRM create and invite students.',
-      'Docker images on Fly.io, with PostgreSQL and pgvector on Neon.',
-    ],
-    decisions: [
-      {
-        challenge: 'AI scores must be reproducible and explainable.',
-        decision:
-          'The model only grades each skill from 1 to 5 with evidence. All maths (the 0–100 score, bands and focus areas) runs in code, so the same grades always give the same score.',
-      },
-      {
-        challenge: 'A pre-recorded or stand-in video should not pass.',
-        decision: 'A random 3-word phrase per session is checked against the transcript; at least 2 of the 3 words must match.',
-      },
-      {
-        challenge: 'A crash at question 15 should not lose the interview.',
-        decision:
-          'Each answer uploads in the background as soon as it is submitted. If speech-to-text fails, the video is kept and the answer is marked failed, never a server error.',
-      },
-      {
-        challenge: 'Real interviews catch answers that contradict the application.',
-        decision:
-          'The profile is frozen at the start, and the judge lists every answer that contradicts it. Contradictions are only requested when a profile exists, so none are invented.',
-      },
-      {
-        challenge: 'Memorised scripts hide how a student really performs.',
-        decision: '2–3 off-topic wildcard questions are scattered through each interview and are not scored against the rubric.',
-      },
-      {
-        challenge: 'Testing against paid AI, speech and storage services is slow and costly.',
-        decision: 'Every provider has a fake version chosen by config, so the whole system and about 460 tests run offline.',
-      },
-    ],
-    outcomes: [
-      'Live at interviewforyou.com.',
-      'About 460 backend tests that run fully offline.',
-      'The real scoring path was checked live: a full-length transcript used 3,951 of 8,000 tokens and parsed cleanly.',
-      'Agencies can invite up to 20 students at once from In-Country Representative.',
     ],
   },
   {

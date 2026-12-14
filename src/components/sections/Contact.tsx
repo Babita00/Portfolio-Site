@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail }
 import { useEffect, useState } from 'react';
 import { profile } from '../../data/profile';
 import { Reveal } from '../ui/Reveal';
+import { Section } from '../ui/Section';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -29,16 +30,12 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="page-x py-24 sm:py-32" aria-labelledby="contact-title">
-      <Reveal className="border-t border-ink pt-6">
-        <h2 id="contact-title" className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-          Have a product that needs building?
-        </h2>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-          I’m open to full stack roles and freelance projects. Email is the quickest way to reach me.
-        </p>
-      </Reveal>
-
+    <Section
+      id="contact"
+      title="Have a product that needs building?"
+      intro="I’m open to full stack roles and freelance projects. Email is the quickest way to reach me."
+      titleSize="large"
+    >
       <Reveal delay={0.1} className="mt-12 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="label">Email</p>
@@ -112,6 +109,6 @@ export function Contact() {
           </li>
         </ul>
       </Reveal>
-    </section>
+    </Section>
   );
 }

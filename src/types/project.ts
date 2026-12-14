@@ -46,6 +46,13 @@ export interface KeyFact {
   label: string;
 }
 
+/** How a flagship project is presented on the home page. */
+export interface FeaturedCopy {
+  summary: string;
+  /** The technologies named under the summary, in order. */
+  stack: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -53,6 +60,8 @@ export interface Project {
   context: ProjectContext;
   tagline: string;
   cardSummary: string;
+  /** Only on flagship projects, which get a larger showcase than the rest. */
+  featured?: FeaturedCopy;
   role: string;
   keyFacts: KeyFact[];
   highlights: string[];

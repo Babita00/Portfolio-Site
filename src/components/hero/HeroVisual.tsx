@@ -3,10 +3,13 @@ import { Rotate3d } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { showcaseProjects } from '../../utils/showcases';
 import { SceneBoundary } from '../three/SceneBoundary';
+import { PillTabs } from '../ui/PillTabs';
 import { ProductCollage } from './ProductCollage';
 
 // Three.js is loaded on its own, after the text of the page is already on screen.
 const StackScene = lazy(() => import('../three/StackScene').then((module) => ({ default: module.StackScene })));
+
+const showcaseNames = showcaseProjects.map((showcase) => showcase.name);
 
 /**
  * The 3D stack beside the hero text, with a selector for the project it presents and that project's
@@ -19,29 +22,13 @@ export function HeroVisual() {
   return (
     <SceneBoundary fallback={<ProductCollage />}>
       <div className="mx-auto w-full max-w-[40rem]">
-        <ul className="flex flex-wrap justify-center gap-2" aria-label="Project shown in 3D">
-          {showcaseProjects.map((showcase, index) => (
-            <li key={showcase.slug}>
-              <button
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-pressed={index === activeIndex}
-                className={`relative rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
-                  index === activeIndex ? 'border-transparent text-paper' : 'border-line-strong text-ink-soft hover:border-ink hover:text-ink'
-                }`}
-              >
-                {index === activeIndex && (
-                  <motion.span
-                    layoutId="showcase-selection"
-                    className="absolute inset-0 rounded-full bg-accent"
-                    transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                  />
-                )}
-                <span className="relative">{showcase.name}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <PillTabs
+          label="Project shown in 3D"
+          options={showcaseNames}
+          activeIndex={activeIndex}
+          onChange={setActiveIndex}
+          layoutId="showcase-selection"
+        />
 
         <div className="relative aspect-[11/10]">
           <div className="absolute inset-[18%] rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
