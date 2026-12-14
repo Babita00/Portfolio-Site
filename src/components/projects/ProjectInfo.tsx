@@ -23,17 +23,9 @@ interface ProjectInfoProps {
   featured: FeaturedCopy;
   index: string;
   tone: ProjectTone;
-  /**
-   * Where the key figures appear under the summary: always, only on screens too small for the showcase to
-   * carry them itself, or never.
-   */
-  facts: 'always' | 'below-desktop' | 'never';
 }
 
-/** The words of a flagship showcase: what it is, what it is built with, and the way into its case study. */
-const factsVisibility = { always: '', 'below-desktop': 'lg:hidden' } as const;
-
-export function ProjectInfo({ project, featured, index, tone, facts }: ProjectInfoProps) {
+export function ProjectInfo({ project, featured, index, tone }: ProjectInfoProps) {
   const styles = toneStyles[tone];
   const caseStudyPath = `/work/${project.slug}`;
 
@@ -47,17 +39,6 @@ export function ProjectInfo({ project, featured, index, tone, facts }: ProjectIn
         </Link>
       </h3>
       <p className="mt-4 max-w-md leading-relaxed text-ink-soft">{featured.summary}</p>
-
-      {facts !== 'never' && (
-        <dl className={`mt-6 grid max-w-md grid-cols-3 gap-4 border-y border-line py-4 ${factsVisibility[facts]}`}>
-          {project.keyFacts.map((fact) => (
-            <div key={fact.label} className="flex flex-col-reverse justify-end gap-1.5">
-              <dt className="text-xs leading-snug text-ink-muted">{fact.label}</dt>
-              <dd className="text-3xl font-extrabold leading-none tracking-tight">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
 
       <div className="mt-6">
         <TechList items={featured.stack} label="Core technologies" />

@@ -94,14 +94,8 @@ function CaseStudy({ project }: { project: Project }) {
 
       <div className="page-x">
         <Reveal>
-          <dl className="grid gap-x-8 gap-y-8 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-4">
-            {project.keyFacts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse justify-end gap-2">
-                <dt className="text-sm leading-snug text-ink-muted">{fact.label}</dt>
-                <dd className="text-4xl font-extrabold leading-none tracking-tight">{fact.value}</dd>
-              </div>
-            ))}
-            <div className="flex flex-col gap-2 sm:col-span-2 lg:col-span-1 lg:col-start-4">
+          <dl className="border-y border-line py-8">
+            <div className="flex flex-col gap-2">
               <dt className="label">My role</dt>
               <dd className="text-sm leading-snug text-ink">{project.role}</dd>
             </div>

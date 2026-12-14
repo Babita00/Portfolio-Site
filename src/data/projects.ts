@@ -34,11 +34,7 @@ export const projects: Project[] = [
       'A multi-tenant platform for study-abroad agencies: a white-label CRM for every agency, and the head-office console that connects them all to foreign universities.',
     cardSummary: 'A white-label CRM for study-abroad agencies, and the head-office console that links them to universities.',
     role: 'Sole developer: both Next.js apps, the shared NestJS API, the database and deployment',
-    keyFacts: [
-      { value: '2', label: 'apps on one NestJS API' },
-      { value: '29', label: 'offer, COE and visa statuses tracked' },
-      { value: '242', label: 'access-control and route tests' },
-    ],
+    keyFacts: [],
     highlights: [
       'Agency CRM: public inquiry forms, leads, a 4-step application wizard, documents, chat, staff and commissions',
       'Head-office console: one global university catalog, application review and agency approvals',
@@ -237,11 +233,7 @@ export const projects: Project[] = [
       'Recorded video mock interviews for study-abroad credibility and visa checks, scored afterwards by an AI judge.',
     cardSummary: 'Recorded mock visa interviews, scored 0–100 by an AI judge.',
     role: 'Sole developer: Next.js frontend, FastAPI service, AI scoring and deployment',
-    keyFacts: [
-      { value: '15–18', label: 'timed, recorded questions per interview' },
-      { value: '0–100', label: 'readiness score from an AI judge' },
-      { value: '~460', label: 'backend tests that run offline' },
-    ],
+    keyFacts: [],
     highlights: [
       'Timed, one-take video answers with a spoken-phrase liveness check',
       'AI scoring where the model grades each skill and code computes the final score',
@@ -389,11 +381,7 @@ export const projects: Project[] = [
       'Timed mock tests for Nepal’s professional licence and entrance exams: engineering and medical licensing, IOE, CEE and more.',
     cardSummary: 'Timed mock tests for Nepal’s licence and entrance exams.',
     role: 'Full Stack Developer on the Data Construct team',
-    keyFacts: [
-      { value: 'IOE · CEE', label: 'plus engineering and medical licence exams' },
-      { value: 'Timed', label: 'exams that submit automatically' },
-      { value: '2', label: 'local payment gateways' },
-    ],
+    keyFacts: [],
     highlights: [
       'Timed exam engine with a question navigator and automatic submission on timeout',
       'Admin authoring for categories, subjects, tests and questions',
@@ -498,11 +486,7 @@ export const projects: Project[] = [
       'A multi-tenant platform connecting higher-education institutions across Nepal through grants, events, courses and recruitment.',
     cardSummary: 'One network where 50+ institutions share grants, events, courses and jobs.',
     role: 'Full stack developer: frontend architecture, search, data tables and API integration',
-    keyFacts: [
-      { value: '50+', label: 'institutions connected' },
-      { value: '8+', label: 'modules' },
-      { value: '~40%', label: 'faster to build new data views' },
-    ],
+    keyFacts: [],
     highlights: [
       'Multi-tenant system with 3-tier role-based access across 50+ institutions',
       'Advanced search and filtering over 20+ REST endpoints',
@@ -612,10 +596,7 @@ export const projects: Project[] = [
     tagline: 'A bilingual site for a Kathmandu astrology consultation centre: services, booking and a daily horoscope.',
     cardSummary: 'A Nepali–English site for booking astrology consultations.',
     role: 'Sole developer',
-    keyFacts: [
-      { value: '2', label: 'languages: Nepali and English' },
-      { value: 'Solo', label: 'built end to end' },
-    ],
+    keyFacts: [],
     highlights: ['Nepali and English language toggle', 'Service catalogue with consultation booking', 'Daily horoscope and reference tables'],
     stack: {
       Frontend: ['Next.js', 'Tailwind CSS'],
@@ -667,11 +648,7 @@ export const projects: Project[] = [
       'A marketplace for sports academies to sell more, managers to track better and parents to search easier.',
     cardSummary: 'Sports academy management with a booking engine that can’t double-book.',
     role: 'Full stack developer: built the platform end to end, from schema design to responsive UI',
-    keyFacts: [
-      { value: '30+', label: 'API endpoints designed' },
-      { value: '4', label: 'admin modules' },
-      { value: 'End to end', label: 'database to interface' },
-    ],
+    keyFacts: [],
     highlights: [
       'Transactional booking engine that prevents double-bookings under concurrent requests',
       '30+ REST endpoints with JWT authentication and role-based access control',
