@@ -3,26 +3,13 @@ import { ArrowDownRight, Download, Github, Linkedin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
-import { projects } from '../../data/projects';
-import { yearsOfExperience } from '../../utils/experience';
 import { HeroVisual } from '../hero/HeroVisual';
-import { CountUp } from '../ui/CountUp';
 import { buttonClasses } from '../ui/styles';
 
 const intro = {
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
 };
-
-const atAGlance = [
-  { value: yearsOfExperience(), label: 'years of experience' },
-  { value: String(projects.length), label: 'products shipped' },
-  {
-    value: String(projects.filter((project) => project.context === 'Independent build').length),
-    label: 'built solo, end to end',
-  },
-  { value: '50+', label: 'institutions on HEI Nexus' },
-];
 
 export function Hero() {
   return (
@@ -32,7 +19,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="page-x relative grid gap-6 pb-10 pt-28 sm:pt-32 lg:grid-cols-12 lg:items-center lg:gap-4 lg:pb-14">
+      <div className="page-x relative grid gap-6 pb-10 pt-28 sm:pt-20 lg:grid-cols-12 lg:items-center lg:gap-4 lg:pb-14">
         <motion.div className="lg:col-span-6" initial="initial" animate="animate" transition={{ staggerChildren: 0.08 }}>
           <motion.p
             variants={intro}
@@ -82,19 +69,6 @@ export function Hero() {
         <div className="lg:col-span-6">
           <HeroVisual />
         </div>
-      </div>
-
-      <div className="page-x relative pb-10">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 lg:grid-cols-4">
-          {atAGlance.map((item) => (
-            <div key={item.label} className="flex flex-col-reverse justify-end gap-2">
-              <dt className="text-sm leading-snug text-ink-muted">{item.label}</dt>
-              <dd className="text-4xl font-extrabold leading-none tracking-tight tabular-nums sm:text-5xl">
-                <CountUp value={item.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

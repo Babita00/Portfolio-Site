@@ -1,6 +1,6 @@
-import type { ExperienceEntry } from '../types/experience';
+import type { ExperienceEntry, TimelineTrack } from '../types/experience';
 
-/** Start of professional experience (internship at Data Construct). Used to compute years of experience. */
+/** Start of professional experience (internship at Data Construct). */
 export const careerStart = new Date(2025, 1, 1);
 
 export const experience: ExperienceEntry = {
@@ -8,6 +8,12 @@ export const experience: ExperienceEntry = {
   location: 'Lalitpur, Nepal',
   period: 'Feb 2025 — Present',
   progression: ['Intern', 'Mid-Level Full Stack Developer'],
+  highlights: [
+    'Built production platforms for exam, education and sports clients',
+    'Designed 30+ REST endpoints and a booking engine for iCaptain',
+    'Cut time to build new HEI Nexus data views by about 40%',
+    'Code review and QA for two municipal government systems',
+  ],
   review: {
     title: 'Code review & QA',
     description: 'Reviewed and tested municipal government systems.',
@@ -36,3 +42,12 @@ export const certification = {
   name: 'AWS Academy Cloud Foundations',
   issuer: 'AWS Academy Graduate',
 };
+
+/**
+ * The bars of the experience timeline, top to bottom. Only the years of the degree are known here,
+ * so its bar runs from the start of 2021 to the middle of 2025: adjust the months if they are off.
+ */
+export const timelineTracks: TimelineTrack[] = [
+  { id: 'education', label: 'Engineering degree', start: new Date(2021, 0, 1), end: new Date(2025, 6, 1) },
+  { id: 'work', label: 'Data Construct', start: careerStart, end: null },
+];

@@ -31,10 +31,7 @@ export function Contact() {
   return (
     <section id="contact" className="page-x py-24 sm:py-32" aria-labelledby="contact-title">
       <Reveal className="border-t border-ink pt-6">
-        <p className="label">
-          <span className="text-ink">(04)</span> Contact
-        </p>
-        <h2 id="contact-title" className="mt-10 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+        <h2 id="contact-title" className="max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
           Have a product that needs building?
         </h2>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">

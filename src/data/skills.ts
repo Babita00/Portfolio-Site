@@ -1,24 +1,39 @@
-import type { SkillGroup } from '../types/skill';
+import type { SkillGroup } from "../types/skill";
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Frontend',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS'],
+    title: "Frontend",
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+    ],
   },
   {
-    title: 'Backend',
-    items: ['Node.js', 'NestJS', 'Express.js', 'Python', 'FastAPI', 'REST APIs', 'Authentication & authorization'],
+    title: "Backend",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "Python",
+      "FastAPI",
+      "REST APIs",
+    ],
   },
   {
-    title: 'Databases',
-    items: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'TypeORM', 'SQL'],
+    title: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Redis", "Prisma", "TypeORM", "SQL"],
   },
   {
-    title: 'Libraries',
-    items: ['React Hook Form', 'Zod', 'TanStack Query'],
+    title: "Libraries",
+    items: ["React Hook Form", "Zod", "TanStack Query"],
   },
   {
-    title: 'Tools',
-    items: ['Git', 'GitHub', 'Docker'],
+    title: "Tools",
+    items: ["Git", "GitHub", "Docker"],
   },
 ];

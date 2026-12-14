@@ -77,14 +77,12 @@ function CaseStudy({ project }: { project: Project }) {
                 <span className="sr-only">(live site, opens in a new tab)</span>
               </a>
             ))}
-            {project.repository ? (
+            {project.repository && (
               <a href={project.repository} target="_blank" rel="noopener noreferrer" className={buttonClasses.secondary}>
                 <Github size={16} aria-hidden="true" />
                 Source
                 <span className="sr-only">code on GitHub (opens in a new tab)</span>
               </a>
-            ) : (
-              <p className="ml-1 text-sm text-ink-muted">Source code is private.</p>
             )}
           </div>
         </div>

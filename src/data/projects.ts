@@ -21,6 +21,9 @@ const globalSathiSite: SiteLink = {
   available: true,
 };
 
+/** One repository holds In-Country Representative, Global Sathi and Interview For You. */
+const uggRepository = 'https://github.com/Babita00/ugg-platform';
+
 export const projects: Project[] = [
   {
     slug: 'international-education',
@@ -48,6 +51,7 @@ export const projects: Project[] = [
       'Cloud & tooling': ['Docker', 'Fly.io', 'GitHub Actions', 'Cloudflare R2', 'AWS SES', 'Turborepo', 'pnpm', 'Jest'],
     },
     sites: [icrSite, globalSathiSite],
+    repository: uggRepository,
     previews: [
       {
         src: icrPipeline,
@@ -470,6 +474,7 @@ export const projects: Project[] = [
       'Cloud & tooling': ['Docker', 'Fly.io', 'Cloudflare R2', 'GitHub Actions', 'pytest', 'Vitest'],
     },
     sites: [{ label: 'interviewforyou.com', href: 'https://interviewforyou.com', available: true }],
+    repository: uggRepository,
     previews: [
       {
         src: interviewForYouHome,

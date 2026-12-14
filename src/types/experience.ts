@@ -20,5 +20,18 @@ export interface ExperienceEntry {
   location: string;
   period: string;
   progression: string[];
+  /** The few results worth reading first, one short line each. */
+  highlights: string[];
   review: Review;
+}
+
+export type TimelineTrackId = 'education' | 'work';
+
+/** One bar on the experience timeline. */
+export interface TimelineTrack {
+  id: TimelineTrackId;
+  label: string;
+  start: Date;
+  /** `null` while it is still going on: the bar then runs up to today. */
+  end: Date | null;
 }

@@ -1,11 +1,12 @@
 import { useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
-import { useEffect, useMemo, useRef } from 'react';
-import { MathUtils, PlaneGeometry, type Group, type Texture } from 'three';
+import { useRef } from 'react';
+import { MathUtils, type Group } from 'three';
 import type { Preview } from '../../types/project';
 import { palette } from './palette';
 import { SceneCanvas } from './SceneCanvas';
+import { ScreenshotPlane } from './ScreenshotPlane';
 import { prepareScreenshots } from './textures';
 import { useWindowPointer } from './useWindowPointer';
 
@@ -93,7 +94,14 @@ function Laptop({ previews, activeIndex, reduceMotion }: LaptopProps) {
             <meshBasicMaterial color="#FFFFFF" toneMapped={false} />
           </mesh>
           {previews.map((preview, index) => (
-            <ScreenImage key={preview.src} preview={preview} screenshot={screenshots[index]} isVisible={index === activeIndex} />
+            <ScreenshotPlane
+              key={preview.src}
+              preview={preview}
+              screenshot={screenshots[index]}
+              width={SCREEN_WIDTH}
+              height={SCREEN_HEIGHT}
+              isVisible={index === activeIndex}
+            />
           ))}
         </group>
       </group>
@@ -103,40 +111,4 @@ function Laptop({ previews, activeIndex, reduceMotion }: LaptopProps) {
 
 function Aluminium() {
   return <meshStandardMaterial color={palette.aluminium} roughness={0.42} metalness={0.35} />;
-}
-
-interface ScreenImageProps {
-  preview: Preview;
-  screenshot: Texture;
-  isVisible: boolean;
-}
-
-/**
- * A screenshot fitted to the screen from its top-left corner. Tall images lose their bottom; wide ones
- * are shown at no less than 80% of the screen height, losing their right edge rather than becoming a thin strip.
- */
-function ScreenImage({ preview, screenshot, isVisible }: ScreenImageProps) {
-  const { geometry, height } = useMemo(() => {
-    const imageAspect = preview.width / preview.height;
-    const screenAspect = SCREEN_WIDTH / SCREEN_HEIGHT;
-    const isWide = imageAspect > screenAspect;
-    const height = isWide ? Math.max(SCREEN_WIDTH / imageAspect, SCREEN_HEIGHT * 0.8) : SCREEN_HEIGHT;
-    const shownWidth = isWide ? Math.min(1, SCREEN_WIDTH / (height * imageAspect)) : 1;
-    const shownHeight = isWide ? 1 : imageAspect / screenAspect;
-
-    const geometry = new PlaneGeometry(SCREEN_WIDTH, height);
-    const uv = geometry.attributes.uv;
-    for (let index = 0; index < uv.count; index += 1) {
-      uv.setXY(index, uv.getX(index) * shownWidth, 1 - (1 - uv.getY(index)) * shownHeight);
-    }
-    return { geometry, height };
-  }, [preview]);
-
-  useEffect(() => () => geometry.dispose(), [geometry]);
-
-  return (
-    <mesh geometry={geometry} position={[0, (SCREEN_HEIGHT - height) / 2, 0.002]} visible={isVisible}>
-      <meshBasicMaterial map={screenshot} toneMapped={false} />
-    </mesh>
-  );
 }

@@ -1,123 +1,147 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Award } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { certification, education, experience } from '../../data/experience';
+import { ArrowRight } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { certification, education, experience, timelineTracks } from '../../data/experience';
 import { projects } from '../../data/projects';
+import type { TimelineTrackId } from '../../types/experience';
 import type { ProjectContext } from '../../types/project';
+import { ExperienceTimeline } from '../experience/ExperienceTimeline';
 import { ProjectChip } from '../projects/ProjectChip';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SiteLinkItem } from '../ui/SiteLinkItem';
+import { Stagger, StaggerItem } from '../ui/Stagger';
 
-/** Who I am and how I got here, as one timeline: studies, the job, and the products built alongside it. */
+const markerStyles: Record<TimelineTrackId, string> = {
+  education: 'bg-line-strong',
+  work: 'bg-accent',
+};
+
+/** Studies and the job on one timeline, with the detail of each below it. Pointing at either side highlights its partner. */
 export function Experience() {
+  const [activeTrack, setActiveTrack] = useState<TimelineTrackId | null>(null);
+
   return (
-    <section id="about" className="border-y border-line bg-paper-card" aria-labelledby="about-title">
+    <section id="experience" className="border-y border-line bg-paper-card" aria-labelledby="experience-title">
       <div className="page-x py-20 sm:py-28">
-        <SectionHeading
-          id="about-title"
-          index="02"
-          label="About"
-          title="I like the part of software where business rules meet data."
-          intro="A booking slot that can never be sold twice. Permissions that span fifty institutions. An exam that has to submit on time."
-        />
+        <SectionHeading id="experience-title" title="Experience" />
 
-        <ol className="relative mt-14 grid gap-12 lg:grid-cols-3 lg:gap-8">
-          <motion.span
-            className="absolute bottom-0 left-[7px] top-1 w-px origin-top-left bg-line-strong lg:bottom-auto lg:left-0 lg:right-0 lg:top-[7px] lg:h-px lg:w-auto"
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true, margin: '-64px' }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          />
+        <Reveal className="mt-10 sm:mt-12">
+          <ExperienceTimeline tracks={timelineTracks} activeTrack={activeTrack} onActiveTrackChange={setActiveTrack} />
+        </Reveal>
 
-          <TimelineStep period={education.period} title={education.degree} subtitle={education.school}>
-            <p className="flex items-center gap-2 text-sm text-ink-soft">
-              <Award size={16} className="shrink-0 text-accent" aria-hidden="true" />
-              {certification.name}
-            </p>
-          </TimelineStep>
-
-          <TimelineStep
-            delay={0.12}
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <TrackDetail
+            track="work"
+            activeTrack={activeTrack}
+            onActiveTrackChange={setActiveTrack}
             period={experience.period}
             title={experience.organization}
-            subtitle={
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                {experience.progression.map((title, index) => (
-                  <span key={title} className="flex items-center gap-2">
-                    {index > 0 && <ArrowRight size={14} className="text-accent" aria-label="then" />}
-                    <span className={index === experience.progression.length - 1 ? 'text-ink' : ''}>{title}</span>
-                  </span>
-                ))}
-              </span>
-            }
+            className="lg:col-span-7"
           >
-            <ProjectChips context="Data Construct" />
-            <div className="mt-6 border-t border-line pt-4">
-              <p className="label">{experience.review.title}</p>
-              <ul className="mt-3 space-y-3">
-                {experience.review.systems.map((system) => (
-                  <li key={system.site.href}>
-                    <p className="text-sm text-ink-soft">{system.client}</p>
-                    <SiteLinkItem site={system.site} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </TimelineStep>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
+              {experience.progression.map((title, index) => (
+                <span key={title} className="flex items-center gap-2">
+                  {index > 0 && <ArrowRight size={15} className="text-accent" aria-label="then" />}
+                  <span className={index === experience.progression.length - 1 ? 'text-ink' : 'text-ink-muted'}>{title}</span>
+                </span>
+              ))}
+            </p>
 
-          <TimelineStep delay={0.24} period="Alongside, ongoing" title="Independent builds" subtitle="Solo, from database to deployment" isCurrent>
-            <ProjectChips context="Independent build" />
-          </TimelineStep>
-        </ol>
+            <Stagger className="mt-5 grid gap-3 sm:grid-cols-2">
+              {experience.highlights.map((highlight) => (
+                <StaggerItem
+                  key={highlight}
+                  className="rounded-xl border border-line bg-paper p-4 text-[0.9375rem] leading-snug text-ink-soft transition-colors duration-300 hover:border-accent/50 hover:text-ink"
+                >
+                  {highlight}
+                </StaggerItem>
+              ))}
+            </Stagger>
+
+            <div className="mt-6">
+              <ProjectChips context="Data Construct" />
+            </div>
+
+            <Stagger className="mt-6 flex flex-wrap gap-x-10 gap-y-4" aria-label={experience.review.title}>
+              {experience.review.systems.map((system) => (
+                <StaggerItem key={system.site.href}>
+                  <SiteLinkItem site={system.site} />
+                  <p className="mt-0.5 text-sm text-ink-muted">{system.client}</p>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </TrackDetail>
+
+          <div className="space-y-10 lg:col-span-5">
+            <TrackDetail
+              track="education"
+              activeTrack={activeTrack}
+              onActiveTrackChange={setActiveTrack}
+              period={education.period}
+              title="Education"
+            >
+              <p className="font-semibold">{education.degree}</p>
+              <p className="mt-1 text-ink-muted">{education.school}</p>
+              <p className="mt-5 font-semibold">{certification.name}</p>
+              <p className="mt-1 text-ink-muted">Certification</p>
+            </TrackDetail>
+
+            <Reveal>
+              <p className="label">Alongside the job</p>
+              <h3 className="mt-2 text-2xl font-bold tracking-tight">Independent builds</h3>
+              <div className="mt-4">
+                <ProjectChips context="Independent build" />
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-interface TimelineStepProps {
+interface TrackDetailProps {
+  track: TimelineTrackId;
+  activeTrack: TimelineTrackId | null;
+  onActiveTrackChange: (track: TimelineTrackId | null) => void;
   period: string;
   title: string;
-  subtitle: ReactNode;
   children: ReactNode;
-  delay?: number;
-  /** Marks the step that is still happening with a filled, pulsing node. */
-  isCurrent?: boolean;
+  className?: string;
 }
 
-function TimelineStep({ period, title, subtitle, children, delay = 0, isCurrent = false }: TimelineStepProps) {
+/** The written detail of one bar of the timeline. It dims while the other bar is being pointed at. */
+function TrackDetail({ track, activeTrack, onActiveTrackChange, period, title, children, className = '' }: TrackDetailProps) {
+  const isDimmed = activeTrack !== null && activeTrack !== track;
+
   return (
-    <li className="relative pl-9 lg:pl-0 lg:pt-10">
-      <span
-        className={`absolute left-0 top-1 flex h-[15px] w-[15px] rounded-full border-2 border-accent lg:top-0 ${
-          isCurrent ? 'bg-accent' : 'bg-paper-card'
-        }`}
-        aria-hidden="true"
-      >
-        {isCurrent && <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-50 motion-reduce:hidden" />}
-      </span>
-      <Reveal delay={delay}>
-        <p className="font-mono text-xs text-ink-muted">{period}</p>
-        <h3 className="mt-2 text-2xl font-bold leading-tight tracking-tight">{title}</h3>
-        <div className="mt-1.5 text-sm text-ink-muted">{subtitle}</div>
-        <div className="mt-6">{children}</div>
+    <div
+      className={`transition-opacity duration-300 ${isDimmed ? 'opacity-40' : ''} ${className}`}
+      onMouseEnter={() => onActiveTrackChange(track)}
+      onMouseLeave={() => onActiveTrackChange(null)}
+    >
+      <Reveal>
+        <p className="flex items-center gap-2.5 text-sm font-semibold text-ink-soft">
+          <span className={`h-3 w-3 rounded-sm ${markerStyles[track]}`} aria-hidden="true" />
+          {period}
+        </p>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{title}</h3>
       </Reveal>
-    </li>
+      <div className="mt-2">{children}</div>
+    </div>
   );
 }
 
 function ProjectChips({ context }: { context: ProjectContext }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <Stagger className="flex flex-wrap gap-2">
       {projects
         .filter((project) => project.context === context)
         .map((project) => (
-          <li key={project.slug}>
+          <StaggerItem key={project.slug}>
             <ProjectChip project={project} />
-          </li>
+          </StaggerItem>
         ))}
-    </ul>
+    </Stagger>
   );
 }
