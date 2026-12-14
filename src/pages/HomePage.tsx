@@ -1,5 +1,4 @@
 import { usePageMeta } from '../hooks/usePageMeta';
-import { About } from '../components/sections/About';
 import { Contact } from '../components/sections/Contact';
 import { Experience } from '../components/sections/Experience';
 import { Hero } from '../components/sections/Hero';
@@ -16,9 +15,8 @@ export function HomePage() {
     <>
       <Hero />
       <Work />
-      <TechStack />
       <Experience />
-      <About />
+      <TechStack />
       <Contact />
     </>
   );

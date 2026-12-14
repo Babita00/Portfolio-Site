@@ -3,39 +3,38 @@ import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { TechLogo } from '../ui/TechLogo';
 
+// The three large groups share the first row of the six-column grid; the two small ones share the second.
+const groupSpans = ['lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3'];
+
 export function TechStack() {
   return (
-    <section id="tech-stack" className="border-y border-line bg-paper-card" aria-labelledby="tech-stack-title">
-      <div className="page-x py-24 sm:py-32">
-        <SectionHeading
-          id="tech-stack-title"
-          index="02"
-          label="Tech stack"
-          title="The tools I build with."
-          intro="Everything here is used in the projects above, from the screens users see to the databases behind them."
-        />
+    <section id="tech-stack" className="page-x py-20 sm:py-28" aria-labelledby="tech-stack-title">
+      <SectionHeading id="tech-stack-title" index="03" label="Stack" title="The tools behind the work." />
 
-        <div className="mt-14 space-y-12">
-          {skillGroups.map((group, index) => (
-            <Reveal key={group.title} delay={index * 0.04} className="grid gap-5 lg:grid-cols-12 lg:gap-8">
-              <div className="lg:col-span-3">
-                <h3 className="text-lg font-semibold">{group.title}</h3>
-                <p className="mt-1 max-w-xs text-sm leading-snug text-ink-muted">{group.plain}</p>
-              </div>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:col-span-9 xl:grid-cols-5">
+      <div className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-6">
+        {skillGroups.map((group, index) => (
+          <Reveal key={group.title} delay={(index % 3) * 0.06} className={groupSpans[index]}>
+            <div className="h-full rounded-2xl border border-line bg-paper-card p-5 sm:p-6">
+              <h3 className="flex items-baseline justify-between">
+                <span className="text-xl font-bold tracking-tight">{group.title}</span>
+                <span className="font-mono text-xs text-ink-faint" aria-hidden="true">
+                  {String(group.items.length).padStart(2, '0')}
+                </span>
+              </h3>
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="flex min-h-[6.5rem] flex-col items-center justify-center gap-3 rounded-lg border border-line bg-paper px-3 py-4 text-center transition-colors duration-200 hover:border-ink"
+                    className="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-sm font-medium text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:text-ink"
                   >
-                    <TechLogo name={item} size={30} />
-                    <span className="text-sm font-medium leading-tight">{item}</span>
+                    <TechLogo name={item} size={18} />
+                    {item}
                   </li>
                 ))}
               </ul>
-            </Reveal>
-          ))}
-        </div>
+            </div>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { getTechIcon } from '../../utils/techIcons';
+import { getTechIcon, logoFill } from '../../utils/techIcons';
 
 interface TechLogoProps {
   name: string;
@@ -19,8 +19,8 @@ export function TechLogo({ name, size = 16 }: TechLogoProps) {
       viewBox="0 0 24 24"
       width={size}
       height={size}
-      fill={`#${techIcon.icon.hex}`}
-      className="shrink-0"
+      fill={logoFill(techIcon.icon.hex)}
+      className="shrink-0 text-ink"
       aria-hidden="true"
       focusable="false"
     >

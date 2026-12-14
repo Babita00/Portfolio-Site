@@ -24,13 +24,12 @@ const globalSathiSite: SiteLink = {
 export const projects: Project[] = [
   {
     slug: 'international-education',
-    title: 'International Education & Representation Platforms',
+    title: 'In-Country Representative & Global Sathi',
     category: 'Multi-tenant SaaS',
     context: 'Independent build',
     tagline:
       'A multi-tenant platform for study-abroad agencies: a white-label CRM for every agency, and the head-office console that connects them all to foreign universities.',
-    cardSummary:
-      'Study-abroad agencies ran on paper forms, spreadsheets, WhatsApp and email, with no single link to universities. I built one platform where every agency runs its student pipeline, and a head office mediates with universities.',
+    cardSummary: 'A white-label CRM for study-abroad agencies, and the head-office console that links them to universities.',
     role: 'Sole developer: both Next.js apps, the shared NestJS API, the database and deployment',
     keyFacts: [
       { value: '2', label: 'apps on one NestJS API' },
@@ -221,14 +220,237 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'prepbox',
+    title: 'Prepbox',
+    category: 'Exam preparation',
+    context: 'Data Construct',
+    tagline:
+      'Timed mock tests for Nepal’s professional licence and entrance exams: engineering and medical licensing, IOE, CEE and more.',
+    cardSummary: 'Timed mock tests for Nepal’s licence and entrance exams.',
+    role: 'Full Stack Developer on the Data Construct team',
+    keyFacts: [
+      { value: 'IOE · CEE', label: 'plus engineering and medical licence exams' },
+      { value: 'Timed', label: 'exams that submit automatically' },
+      { value: '2', label: 'local payment gateways' },
+    ],
+    highlights: [
+      'Timed exam engine with a question navigator and automatic submission on timeout',
+      'Admin authoring for categories, subjects, tests and questions',
+      'Subscription packages paid through eSewa and Khalti',
+    ],
+    stack: {
+      Frontend: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'React Hook Form', 'Zod', 'KaTeX'],
+      Backend: ['Node.js', 'Express.js', 'REST API'],
+    },
+    sites: [{ label: 'prepbox.net', href: 'https://prepbox.net', available: true }],
+    previews: [
+      {
+        src: prepboxLanding,
+        alt: 'Prepbox landing page with the headline “Professional Exam Preparation, Simplified”',
+        caption: 'Live product: landing page',
+        address: 'prepbox.net',
+        width: 1440,
+        height: 900,
+      },
+    ],
+    overview:
+      'Prepbox is a mock-test platform where students sit practice exams for professional licences (engineering, medical) and entrance exams such as IOE and CEE. Tests run under timed, exam-like conditions and results are kept per attempt so candidates can see how they are progressing.',
+    problem:
+      'Question banks alone do not prepare candidates for the time pressure and format of the real exam. Candidates need full-length, timed papers in the right category, with results they can compare over time, and the platform team needs a way to publish and price that content.',
+    users: [
+      'Engineering and medical licence candidates',
+      'Students preparing for IOE, CEE and similar entrance exams',
+      'Administrators who author tests, manage subjects and handle subscriptions and payments',
+    ],
+    responsibilities: [
+      'Worked across the React frontend and the Express API as part of the Data Construct team',
+      'Built and maintained exam-taking and admin screens',
+      'Integrated API endpoints for tests, attempts, results and subscriptions',
+    ],
+    features: [
+      {
+        title: 'Categories and subjects',
+        description: 'Tests are organised by exam category and subject so candidates find papers for their exact exam.',
+      },
+      {
+        title: 'Timed exam mode',
+        description:
+          'A countdown, a question navigator, a full-screen mode and a low-time warning. When time runs out the test is submitted automatically.',
+      },
+      {
+        title: 'Question types and notation',
+        description: 'Multiple-choice and true/false questions, with KaTeX rendering for mathematical and scientific notation.',
+      },
+      {
+        title: 'Attempts and results',
+        description: 'Every attempt is stored with its result so candidates can review performance over time.',
+      },
+      {
+        title: 'Subscriptions and payments',
+        description: 'Test packages are unlocked through subscriptions, paid with eSewa or Khalti. A free test is available to try.',
+      },
+      {
+        title: 'Admin workspace',
+        description:
+          'Create and edit tests, add questions, and manage categories, subjects, users, payments and subscriptions.',
+      },
+    ],
+    frontend: [
+      'Single-page React app built with Vite and React Router, with separate student and admin route trees.',
+      'Exam screen state covering the countdown, answered and unanswered questions in the navigator, and the full-screen toggle.',
+      'KaTeX for rendering equations inside questions and options.',
+      'Zod-validated forms, including password rules for upper case, lower case and numbers, plus Google sign-in.',
+    ],
+    backend: [
+      'Express REST API (api.prepbox.net) with consistent success and message response envelopes.',
+      'Resources for authentication with refresh tokens, categories, subjects, tests, questions, attempts, results, subscriptions and payments.',
+      'Payment flows through Nepal’s eSewa and Khalti gateways.',
+    ],
+    decisions: [
+      {
+        challenge: 'Candidates must not lose an attempt when time runs out.',
+        decision:
+          'The client warns when time is running low and submits automatically on expiry, and the attempt is persisted so the result is available immediately afterwards.',
+      },
+      {
+        challenge: 'Engineering and medical questions are full of formulae.',
+        decision: 'Questions and options are rendered with KaTeX instead of images, keeping them searchable, editable and sharp.',
+      },
+      {
+        challenge: 'Charging for content in a local market.',
+        decision: 'Subscriptions gate test packages and payments use the gateways candidates already have: eSewa and Khalti.',
+      },
+      {
+        challenge: 'Publishing large volumes of exam content.',
+        decision:
+          'A structured authoring flow (category, subject, test, questions) in the admin workspace keeps content consistent as the catalogue grows.',
+      },
+    ],
+    outcomes: ['Live at prepbox.net, with a free test available to new users.'],
+  },
+  {
+    slug: 'hei-nexus',
+    title: 'HEI Nexus',
+    category: 'Higher-education network',
+    context: 'Data Construct',
+    tagline:
+      'A multi-tenant platform connecting higher-education institutions across Nepal through grants, events, courses and recruitment.',
+    cardSummary: 'One network where 50+ institutions share grants, events, courses and jobs.',
+    role: 'Full stack developer: frontend architecture, search, data tables and API integration',
+    keyFacts: [
+      { value: '50+', label: 'institutions connected' },
+      { value: '8+', label: 'modules' },
+      { value: '~40%', label: 'faster to build new data views' },
+    ],
+    highlights: [
+      'Multi-tenant system with 3-tier role-based access across 50+ institutions',
+      'Advanced search and filtering over 20+ REST endpoints',
+      'TanStack Table data layer and 20+ reusable components',
+    ],
+    stack: {
+      Frontend: ['React', 'Next.js', 'TypeScript', 'TanStack Query', 'TanStack Table', 'Tailwind CSS'],
+      Backend: ['Node.js', 'REST APIs'],
+    },
+    sites: [{ label: 'hei.dataconstruct.com.np', href: 'https://hei.dataconstruct.com.np/', available: true }],
+    previews: [
+      {
+        src: heiNexusHome,
+        alt: 'HEI Nexus home page with the headline “Welcome to HEI Nexus” and the tagline “Connecting Higher Education in Nepal”',
+        caption: 'Live product: public home page',
+        address: 'hei.dataconstruct.com.np',
+        width: 1440,
+        height: 900,
+      },
+    ],
+    overview:
+      'HEI Nexus is a digital platform connecting higher-education institutions across Nepal, where researchers, universities and students collaborate, share opportunities and find funding, courses and fellowships in one place. It is multi-tenant, with each institution operating inside a shared platform, and spans 8+ modules including Institutes, Grants, Vacancies, Events, Experts, Documents and Courses.',
+    problem:
+      'Institutions share opportunities and information through scattered channels. A shared platform has to serve many institutions and many roles at once, keep each tenant’s data properly scoped, and stay usable when every module is a large, filterable dataset.',
+    users: [
+      'Platform administrators overseeing the network',
+      'Institution administrators managing their institution’s presence and content',
+      'Institution members who browse and act on grants, events, courses and roles',
+    ],
+    responsibilities: [
+      'Built frontend modules of the multi-tenant platform with 3-tier role-based access',
+      'Designed and built advanced search and filtering',
+      'Integrated 20+ REST endpoints with React Query',
+      'Created the data-visualization layer and a library of reusable components',
+      'Led performance work using incremental rendering and memoization across major modules',
+    ],
+    features: [
+      {
+        title: 'Institution and user management',
+        description: 'Tenants, users and roles managed with three tiers of access.',
+      },
+      {
+        title: 'Grants',
+        description: 'Funding opportunities published and discovered across the network.',
+      },
+      {
+        title: 'Events & Programs',
+        description: 'Events and programmes shared between institutions.',
+      },
+      {
+        title: 'Course Catalog',
+        description: 'A searchable catalog of course offerings across institutions.',
+      },
+      {
+        title: 'Recruitment',
+        description: 'Recruitment workflows for institutions hiring across the network.',
+      },
+      {
+        title: 'Search and data tables',
+        description: 'Every module is backed by searchable, sortable, paginated tables.',
+      },
+    ],
+    frontend: [
+      'Debounced search inputs, dynamic query building and filter state that persists across navigation.',
+      'React Query for caching and keeping data in sync across 20+ endpoints.',
+      'TanStack Table with server-side pagination, sorting and column management for datasets of 1,000+ records.',
+      'A library of 20+ reusable components that keeps tables, modals and tabbed layouts consistent across modules.',
+      'Incremental rendering and memoization on the heaviest screens.',
+    ],
+    backend: [
+      'Consumed 20+ REST endpoints, with role and tenant scoping enforced through the API.',
+      'Three-tier role-based access control reflected in both routes and rendered actions.',
+    ],
+    decisions: [
+      {
+        challenge: 'Many tenants and many roles in one interface.',
+        decision:
+          'Access rules are applied at route level and again when rendering actions, so users never see controls they cannot use.',
+      },
+      {
+        challenge: 'Large datasets in every module.',
+        decision:
+          'Pagination and sorting run on the server, and tables only render the current page, which keeps 1,000+ record views responsive.',
+      },
+      {
+        challenge: 'Search should feel instant without flooding the API.',
+        decision:
+          'Inputs are debounced, filter state is turned into stable query keys, and React Query serves cached results for repeated queries.',
+      },
+      {
+        challenge: 'Eight modules built by a team need to feel like one product.',
+        decision:
+          'A shared component and table layer, which reduced development time for new data views by about 40%.',
+      },
+    ],
+    outcomes: [
+      'Connects 50+ education institutions.',
+      '8+ modules on one multi-tenant platform.',
+      'About 40% less development time for new data views after introducing the shared table layer.',
+    ],
+  },
+  {
     slug: 'interview-for-you',
     title: 'Interview For You',
     category: 'AI interview practice',
     context: 'Independent build',
     tagline:
       'Recorded video mock interviews for study-abroad credibility and visa checks, scored afterwards by an AI judge.',
-    cardSummary:
-      'Students rehearse timed, recorded credibility and visa interviews, then get a 0–100 readiness score, feedback on each skill and any contradictions with their own application.',
+    cardSummary: 'Recorded mock visa interviews, scored 0–100 by an AI judge.',
     role: 'Sole developer: Next.js frontend, FastAPI service, AI scoring and deployment',
     keyFacts: [
       { value: '15–18', label: 'timed, recorded questions per interview' },
@@ -242,7 +464,7 @@ export const projects: Project[] = [
     ],
     stack: {
       Frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Zod', 'MediaRecorder', 'Web Speech API'],
-      Backend: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic'],
+      Backend: ['FastAPI', 'Python', 'SQLAlchemy', 'Alembic', 'Pydantic'],
       Data: ['PostgreSQL', 'pgvector'],
       'AI & media': ['Anthropic SDK', 'Deepgram', 'RAG'],
       'Cloud & tooling': ['Docker', 'Fly.io', 'Cloudflare R2', 'GitHub Actions', 'pytest', 'Vitest'],
@@ -368,239 +590,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'prepbox',
-    title: 'Prepbox',
-    category: 'Exam preparation',
-    context: 'Data Construct',
-    tagline:
-      'Timed mock tests for Nepal’s professional licence and entrance exams: engineering and medical licensing, IOE, CEE and more.',
-    cardSummary:
-      'Licence and entrance candidates practise under real exam conditions, with timed tests, a question navigator and performance tracking across attempts.',
-    role: 'Full Stack Developer on the Data Construct team',
-    keyFacts: [
-      { value: 'IOE · CEE', label: 'plus engineering and medical licence exams' },
-      { value: 'Timed', label: 'exams that submit automatically' },
-      { value: '2', label: 'local payment gateways' },
-    ],
-    highlights: [
-      'Timed exam engine with a question navigator and automatic submission on timeout',
-      'Admin authoring for categories, subjects, tests and questions',
-      'Subscription packages paid through eSewa and Khalti',
-    ],
-    stack: {
-      Frontend: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'React Hook Form', 'Zod', 'KaTeX'],
-      Backend: ['Node.js', 'Express.js', 'REST API'],
-    },
-    sites: [{ label: 'prepbox.net', href: 'https://prepbox.net', available: true }],
-    previews: [
-      {
-        src: prepboxLanding,
-        alt: 'Prepbox landing page with the headline “Professional Exam Preparation, Simplified”',
-        caption: 'Live product: landing page',
-        address: 'prepbox.net',
-        width: 1440,
-        height: 900,
-      },
-    ],
-    overview:
-      'Prepbox is a mock-test platform where students sit practice exams for professional licences (engineering, medical) and entrance exams such as IOE and CEE. Tests run under timed, exam-like conditions and results are kept per attempt so candidates can see how they are progressing.',
-    problem:
-      'Question banks alone do not prepare candidates for the time pressure and format of the real exam. Candidates need full-length, timed papers in the right category, with results they can compare over time, and the platform team needs a way to publish and price that content.',
-    users: [
-      'Engineering and medical licence candidates',
-      'Students preparing for IOE, CEE and similar entrance exams',
-      'Administrators who author tests, manage subjects and handle subscriptions and payments',
-    ],
-    responsibilities: [
-      'Worked across the React frontend and the Express API as part of the Data Construct team',
-      'Built and maintained exam-taking and admin screens',
-      'Integrated API endpoints for tests, attempts, results and subscriptions',
-    ],
-    features: [
-      {
-        title: 'Categories and subjects',
-        description: 'Tests are organised by exam category and subject so candidates find papers for their exact exam.',
-      },
-      {
-        title: 'Timed exam mode',
-        description:
-          'A countdown, a question navigator, a full-screen mode and a low-time warning. When time runs out the test is submitted automatically.',
-      },
-      {
-        title: 'Question types and notation',
-        description: 'Multiple-choice and true/false questions, with KaTeX rendering for mathematical and scientific notation.',
-      },
-      {
-        title: 'Attempts and results',
-        description: 'Every attempt is stored with its result so candidates can review performance over time.',
-      },
-      {
-        title: 'Subscriptions and payments',
-        description: 'Test packages are unlocked through subscriptions, paid with eSewa or Khalti. A free test is available to try.',
-      },
-      {
-        title: 'Admin workspace',
-        description:
-          'Create and edit tests, add questions, and manage categories, subjects, users, payments and subscriptions.',
-      },
-    ],
-    frontend: [
-      'Single-page React app built with Vite and React Router, with separate student and admin route trees.',
-      'Exam screen state covering the countdown, answered and unanswered questions in the navigator, and the full-screen toggle.',
-      'KaTeX for rendering equations inside questions and options.',
-      'Zod-validated forms, including password rules for upper case, lower case and numbers, plus Google sign-in.',
-    ],
-    backend: [
-      'Express REST API (api.prepbox.net) with consistent success and message response envelopes.',
-      'Resources for authentication with refresh tokens, categories, subjects, tests, questions, attempts, results, subscriptions and payments.',
-      'Payment flows through Nepal’s eSewa and Khalti gateways.',
-    ],
-    decisions: [
-      {
-        challenge: 'Candidates must not lose an attempt when time runs out.',
-        decision:
-          'The client warns when time is running low and submits automatically on expiry, and the attempt is persisted so the result is available immediately afterwards.',
-      },
-      {
-        challenge: 'Engineering and medical questions are full of formulae.',
-        decision: 'Questions and options are rendered with KaTeX instead of images, keeping them searchable, editable and sharp.',
-      },
-      {
-        challenge: 'Charging for content in a local market.',
-        decision: 'Subscriptions gate test packages and payments use the gateways candidates already have: eSewa and Khalti.',
-      },
-      {
-        challenge: 'Publishing large volumes of exam content.',
-        decision:
-          'A structured authoring flow (category, subject, test, questions) in the admin workspace keeps content consistent as the catalogue grows.',
-      },
-    ],
-    outcomes: ['Live at prepbox.net, with a free test available to new users.'],
-  },
-  {
-    slug: 'hei-nexus',
-    title: 'HEI Nexus',
-    category: 'Higher-education network',
-    context: 'Data Construct',
-    tagline:
-      'A multi-tenant platform connecting higher-education institutions across Nepal through grants, events, courses and recruitment.',
-    cardSummary:
-      'Institutions collaborate through funding calls, events, course offerings and hiring. HEI Nexus gives each one its own space on a shared network, with role-scoped access to every module.',
-    role: 'Full stack developer: frontend architecture, search, data tables and API integration',
-    keyFacts: [
-      { value: '50+', label: 'institutions connected' },
-      { value: '8+', label: 'modules' },
-      { value: '~40%', label: 'faster to build new data views' },
-    ],
-    highlights: [
-      'Multi-tenant system with 3-tier role-based access across 50+ institutions',
-      'Advanced search and filtering over 20+ REST endpoints',
-      'TanStack Table data layer and 20+ reusable components',
-    ],
-    stack: {
-      Frontend: ['React', 'Next.js', 'TypeScript', 'TanStack Query', 'TanStack Table', 'Tailwind CSS'],
-      Backend: ['Node.js', 'REST APIs'],
-    },
-    sites: [{ label: 'hei.dataconstruct.com.np', href: 'https://hei.dataconstruct.com.np/', available: true }],
-    previews: [
-      {
-        src: heiNexusHome,
-        alt: 'HEI Nexus home page with the headline “Welcome to HEI Nexus” and the tagline “Connecting Higher Education in Nepal”',
-        caption: 'Live product: public home page',
-        address: 'hei.dataconstruct.com.np',
-        width: 1440,
-        height: 900,
-      },
-    ],
-    overview:
-      'HEI Nexus is a digital platform connecting higher-education institutions across Nepal, where researchers, universities and students collaborate, share opportunities and find funding, courses and fellowships in one place. It is multi-tenant, with each institution operating inside a shared platform, and spans 8+ modules including Institutes, Grants, Vacancies, Events, Experts, Documents and Courses.',
-    problem:
-      'Institutions share opportunities and information through scattered channels. A shared platform has to serve many institutions and many roles at once, keep each tenant’s data properly scoped, and stay usable when every module is a large, filterable dataset.',
-    users: [
-      'Platform administrators overseeing the network',
-      'Institution administrators managing their institution’s presence and content',
-      'Institution members who browse and act on grants, events, courses and roles',
-    ],
-    responsibilities: [
-      'Built frontend modules of the multi-tenant platform with 3-tier role-based access',
-      'Designed and built advanced search and filtering',
-      'Integrated 20+ REST endpoints with React Query',
-      'Created the data-visualization layer and a library of reusable components',
-      'Led performance work using incremental rendering and memoization across major modules',
-    ],
-    features: [
-      {
-        title: 'Institution and user management',
-        description: 'Tenants, users and roles managed with three tiers of access.',
-      },
-      {
-        title: 'Grants',
-        description: 'Funding opportunities published and discovered across the network.',
-      },
-      {
-        title: 'Events & Programs',
-        description: 'Events and programmes shared between institutions.',
-      },
-      {
-        title: 'Course Catalog',
-        description: 'A searchable catalog of course offerings across institutions.',
-      },
-      {
-        title: 'Recruitment',
-        description: 'Recruitment workflows for institutions hiring across the network.',
-      },
-      {
-        title: 'Search and data tables',
-        description: 'Every module is backed by searchable, sortable, paginated tables.',
-      },
-    ],
-    frontend: [
-      'Debounced search inputs, dynamic query building and filter state that persists across navigation.',
-      'React Query for caching and keeping data in sync across 20+ endpoints.',
-      'TanStack Table with server-side pagination, sorting and column management for datasets of 1,000+ records.',
-      'A library of 20+ reusable components that keeps tables, modals and tabbed layouts consistent across modules.',
-      'Incremental rendering and memoization on the heaviest screens.',
-    ],
-    backend: [
-      'Consumed 20+ REST endpoints, with role and tenant scoping enforced through the API.',
-      'Three-tier role-based access control reflected in both routes and rendered actions.',
-    ],
-    decisions: [
-      {
-        challenge: 'Many tenants and many roles in one interface.',
-        decision:
-          'Access rules are applied at route level and again when rendering actions, so users never see controls they cannot use.',
-      },
-      {
-        challenge: 'Large datasets in every module.',
-        decision:
-          'Pagination and sorting run on the server, and tables only render the current page, which keeps 1,000+ record views responsive.',
-      },
-      {
-        challenge: 'Search should feel instant without flooding the API.',
-        decision:
-          'Inputs are debounced, filter state is turned into stable query keys, and React Query serves cached results for repeated queries.',
-      },
-      {
-        challenge: 'Eight modules built by a team need to feel like one product.',
-        decision:
-          'A shared component and table layer, which reduced development time for new data views by about 40%.',
-      },
-    ],
-    outcomes: [
-      'Connects 50+ education institutions.',
-      '8+ modules on one multi-tenant platform.',
-      'About 40% less development time for new data views after introducing the shared table layer.',
-    ],
-  },
-  {
     slug: 'graha-mantra',
     title: 'Graha Mantra',
     category: 'Consultation website',
     context: 'Independent build',
     tagline: 'A bilingual site for a Kathmandu astrology consultation centre: services, booking and a daily horoscope.',
-    cardSummary:
-      'A Nepali and English website where visitors browse priced consultation services, book a session and check a daily horoscope.',
+    cardSummary: 'A Nepali–English site for booking astrology consultations.',
     role: 'Sole developer',
     keyFacts: [
       { value: '2', label: 'languages: Nepali and English' },
@@ -655,8 +650,7 @@ export const projects: Project[] = [
     context: 'Data Construct',
     tagline:
       'A marketplace for sports academies to sell more, managers to track better and parents to search easier.',
-    cardSummary:
-      'Academies juggle nets, coaches, equipment and players across overlapping schedules. I built iCaptain’s academy management and booking engine, which cannot double-book a slot.',
+    cardSummary: 'Sports academy management with a booking engine that can’t double-book.',
     role: 'Full stack developer: built the platform end to end, from schema design to responsive UI',
     keyFacts: [
       { value: '30+', label: 'API endpoints designed' },

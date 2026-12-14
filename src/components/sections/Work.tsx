@@ -1,46 +1,26 @@
 import { projects } from '../../data/projects';
-import { ProjectCard, type ProjectCardLayout } from '../projects/ProjectCard';
+import { ProjectTile } from '../projects/ProjectTile';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
-// Projects without a layout here (Graha Mantra, iCaptain) share the closing two-column grid.
-const layoutBySlug: Record<string, ProjectCardLayout> = {
-  'international-education': 'combined',
-  'interview-for-you': 'feature',
-  prepbox: 'row',
-  'hei-nexus': 'row-reverse',
-};
-
-const numbered = projects.map((project, index) => ({ project, index: String(index + 1).padStart(2, '0') }));
-const showcased = numbered.filter(({ project }) => layoutBySlug[project.slug]);
-const gridded = numbered.filter(({ project }) => !layoutBySlug[project.slug]);
+// Width of each tile, in project order, on the six-column desktop grid. Every pair fills a row,
+// and the wide tiles fall on the projects whose screenshots are wide.
+const tileSpans = ['lg:col-span-4', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3'];
 
 export function Work() {
   return (
-    <section id="work" className="page-x py-24 sm:py-32" aria-labelledby="work-title">
-      <SectionHeading
-        id="work-title"
-        index="01"
-        label="Selected work"
-        title="Real products, from solo builds to team platforms."
-        intro="Each project links to a case study covering the problem, who it serves, what I was responsible for and the engineering decisions behind it."
-      />
+    <section id="work" className="page-x py-20 sm:py-28" aria-labelledby="work-title">
+      <SectionHeading id="work-title" title="Projects" />
 
-      <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
-        {showcased.map(({ project, index }) => (
-          <Reveal key={project.slug}>
-            <ProjectCard project={project} index={index} layout={layoutBySlug[project.slug]} />
-          </Reveal>
-        ))}
-
-        <div className="grid gap-16 md:grid-cols-2 md:gap-10">
-          {gridded.map(({ project, index }, position) => (
-            <Reveal key={project.slug} delay={position * 0.08} className="flex">
-              <ProjectCard project={project} index={index} layout="grid" />
+      <ul className="mt-12 grid gap-5 sm:mt-14 md:grid-cols-2 lg:grid-cols-6">
+        {projects.map((project, index) => (
+          <li key={project.slug} className={tileSpans[index]}>
+            <Reveal delay={(index % 2) * 0.08} className="h-full">
+              <ProjectTile project={project} index={String(index + 1).padStart(2, '0')} />
             </Reveal>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

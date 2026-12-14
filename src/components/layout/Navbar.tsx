@@ -44,7 +44,7 @@ export function Navbar() {
       </a>
       <nav className="page-x flex h-16 items-center justify-between" aria-label="Primary">
         <Link to="/" className="flex items-baseline gap-2">
-          <span className="font-serif text-xl tracking-tight">{profile.name}</span>
+          <span className="text-lg font-bold tracking-tight">{profile.name}</span>
           <span className="hidden font-mono text-[0.6875rem] text-ink-muted sm:inline">/ full stack</span>
         </Link>
 
@@ -91,7 +91,7 @@ export function Navbar() {
               <li key={item.id}>
                 <Link
                   to={{ pathname: '/', hash: `#${item.id}` }}
-                  className="flex items-baseline gap-3 py-3 font-serif text-3xl"
+                  className="flex items-baseline gap-3 py-3 text-2xl font-bold tracking-tight"
                 >
                   <span className="font-mono text-xs text-ink-faint">{String(index + 1).padStart(2, '0')}</span>
                   {item.label}

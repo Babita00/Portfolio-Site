@@ -32,9 +32,9 @@ export function Contact() {
     <section id="contact" className="page-x py-24 sm:py-32" aria-labelledby="contact-title">
       <Reveal className="border-t border-ink pt-6">
         <p className="label">
-          <span className="text-ink">(05)</span> Contact
+          <span className="text-ink">(04)</span> Contact
         </p>
-        <h2 id="contact-title" className="mt-10 max-w-4xl font-serif text-5xl leading-[1] tracking-tight sm:text-7xl lg:text-8xl">
+        <h2 id="contact-title" className="mt-10 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
           Have a product that needs building?
         </h2>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
@@ -48,7 +48,7 @@ export function Contact() {
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-3 break-all font-serif text-2xl text-ink transition-colors hover:text-accent sm:text-4xl"
+              className="group inline-flex items-center gap-3 break-all text-xl font-bold tracking-tight text-ink transition-colors hover:text-accent sm:text-3xl"
             >
               <Mail size={28} className="hidden shrink-0 sm:block" aria-hidden="true" />
               {profile.email}
@@ -68,7 +68,7 @@ export function Contact() {
           </div>
           <a
             href={`mailto:${profile.email}?subject=${encodeURIComponent('Hello from your portfolio')}`}
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent-hover"
           >
             Write me an email
             <ArrowUpRight size={16} aria-hidden="true" />

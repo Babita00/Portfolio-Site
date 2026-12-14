@@ -1,11 +1,5 @@
 import type { SiteLink } from './project';
 
-export interface ExperienceProject {
-  name: string;
-  slug: string;
-  points: string[];
-}
-
 /** A system I reviewed and tested rather than built, so it links to the live site instead of a case study. */
 export interface ReviewedSystem {
   name: string;
@@ -20,12 +14,11 @@ export interface Review {
   systems: ReviewedSystem[];
 }
 
+/** A job. The projects built there are the ones whose `context` names the organization. */
 export interface ExperienceEntry {
   organization: string;
   location: string;
   period: string;
   progression: string[];
-  summary: string;
-  projects: ExperienceProject[];
-  review?: Review;
+  review: Review;
 }

@@ -3,31 +3,31 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Dark theme. The names describe roles, not colours: `paper` is the page, `ink` is the text.
       colors: {
         paper: {
-          DEFAULT: '#F5F2EC',
-          deep: '#ECE8E0',
-          card: '#FBFAF7',
+          DEFAULT: '#0B0C10',
+          deep: '#181B23',
+          card: '#11131A',
         },
         ink: {
-          DEFAULT: '#18181B',
-          soft: '#3F3F46',
-          muted: '#6B6A70',
-          faint: '#9C9AA0',
+          DEFAULT: '#F3F1EA',
+          soft: '#C2C1C8',
+          muted: '#8D8C97',
+          faint: '#5A5A66',
         },
         line: {
-          DEFAULT: '#DCD7CC',
-          strong: '#C4BEB1',
+          DEFAULT: '#242732',
+          strong: '#3A3E4D',
         },
         accent: {
-          DEFAULT: '#2E48D4',
-          hover: '#2238B0',
-          soft: '#E4E8FA',
+          DEFAULT: '#7C96FF',
+          hover: '#9DB1FF',
+          soft: '#182048',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
