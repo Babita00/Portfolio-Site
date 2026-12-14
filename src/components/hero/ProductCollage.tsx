@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import type { Preview } from '../../types/project';
+import { easeOut } from '../../utils/motion';
 import { getProject } from '../../utils/projects';
 import { BrowserFrame } from '../ui/BrowserFrame';
 
@@ -61,7 +62,7 @@ function CollageShot({ shot, preview }: { shot: Shot; preview: Preview }) {
       className={`absolute hover:z-10 ${shot.className}`}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: shot.delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay: shot.delay, ease: easeOut }}
     >
       <Link
         to={`/work/${shot.slug}`}

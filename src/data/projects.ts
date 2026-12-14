@@ -21,16 +21,18 @@ const globalSathiSite: SiteLink = {
   available: true,
 };
 
+/** One repository holds In-Country Representative, Global Sathi and Interview For You. */
+const uggRepository = 'https://github.com/Babita00/ugg-platform';
+
 export const projects: Project[] = [
   {
     slug: 'international-education',
-    title: 'International Education & Representation Platforms',
-    category: 'Multi-tenant SaaS',
+    title: 'In-Country Representative & Global Sathi',
+    category: 'Multi-tenant SaaS / Study-abroad CRM',
     context: 'Independent build',
     tagline:
       'A multi-tenant platform for study-abroad agencies: a white-label CRM for every agency, and the head-office console that connects them all to foreign universities.',
-    cardSummary:
-      'Study-abroad agencies ran on paper forms, spreadsheets, WhatsApp and email, with no single link to universities. I built one platform where every agency runs its student pipeline, and a head office mediates with universities.',
+    cardSummary: 'A white-label CRM for study-abroad agencies, and the head-office console that links them to universities.',
     role: 'Sole developer: both Next.js apps, the shared NestJS API, the database and deployment',
     keyFacts: [
       { value: '2', label: 'apps on one NestJS API' },
@@ -49,6 +51,12 @@ export const projects: Project[] = [
       'Cloud & tooling': ['Docker', 'Fly.io', 'GitHub Actions', 'Cloudflare R2', 'AWS SES', 'Turborepo', 'pnpm', 'Jest'],
     },
     sites: [icrSite, globalSathiSite],
+    repository: uggRepository,
+    featured: {
+      summary:
+        'A white-label CRM ecosystem connecting study-abroad agencies, students and universities, alongside a centralized head-office management platform.',
+      stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Prisma'],
+    },
     previews: [
       {
         src: icrPipeline,
@@ -227,8 +235,7 @@ export const projects: Project[] = [
     context: 'Independent build',
     tagline:
       'Recorded video mock interviews for study-abroad credibility and visa checks, scored afterwards by an AI judge.',
-    cardSummary:
-      'Students rehearse timed, recorded credibility and visa interviews, then get a 0–100 readiness score, feedback on each skill and any contradictions with their own application.',
+    cardSummary: 'Recorded mock visa interviews, scored 0–100 by an AI judge.',
     role: 'Sole developer: Next.js frontend, FastAPI service, AI scoring and deployment',
     keyFacts: [
       { value: '15–18', label: 'timed, recorded questions per interview' },
@@ -242,12 +249,18 @@ export const projects: Project[] = [
     ],
     stack: {
       Frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Zod', 'MediaRecorder', 'Web Speech API'],
-      Backend: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic'],
+      Backend: ['FastAPI', 'Python', 'SQLAlchemy', 'Alembic', 'Pydantic'],
       Data: ['PostgreSQL', 'pgvector'],
       'AI & media': ['Anthropic SDK', 'Deepgram', 'RAG'],
       'Cloud & tooling': ['Docker', 'Fly.io', 'Cloudflare R2', 'GitHub Actions', 'pytest', 'Vitest'],
     },
     sites: [{ label: 'interviewforyou.com', href: 'https://interviewforyou.com', available: true }],
+    repository: uggRepository,
+    featured: {
+      summary:
+        'An AI-powered interview preparation platform where students practise recorded mock visa interviews and receive AI-generated evaluations and reports.',
+      stack: ['Next.js', 'FastAPI', 'PostgreSQL'],
+    },
     previews: [
       {
         src: interviewForYouHome,
@@ -374,8 +387,7 @@ export const projects: Project[] = [
     context: 'Data Construct',
     tagline:
       'Timed mock tests for Nepal’s professional licence and entrance exams: engineering and medical licensing, IOE, CEE and more.',
-    cardSummary:
-      'Licence and entrance candidates practise under real exam conditions, with timed tests, a question navigator and performance tracking across attempts.',
+    cardSummary: 'Timed mock tests for Nepal’s licence and entrance exams.',
     role: 'Full Stack Developer on the Data Construct team',
     keyFacts: [
       { value: 'IOE · CEE', label: 'plus engineering and medical licence exams' },
@@ -484,8 +496,7 @@ export const projects: Project[] = [
     context: 'Data Construct',
     tagline:
       'A multi-tenant platform connecting higher-education institutions across Nepal through grants, events, courses and recruitment.',
-    cardSummary:
-      'Institutions collaborate through funding calls, events, course offerings and hiring. HEI Nexus gives each one its own space on a shared network, with role-scoped access to every module.',
+    cardSummary: 'One network where 50+ institutions share grants, events, courses and jobs.',
     role: 'Full stack developer: frontend architecture, search, data tables and API integration',
     keyFacts: [
       { value: '50+', label: 'institutions connected' },
@@ -599,8 +610,7 @@ export const projects: Project[] = [
     category: 'Consultation website',
     context: 'Independent build',
     tagline: 'A bilingual site for a Kathmandu astrology consultation centre: services, booking and a daily horoscope.',
-    cardSummary:
-      'A Nepali and English website where visitors browse priced consultation services, book a session and check a daily horoscope.',
+    cardSummary: 'A Nepali–English site for booking astrology consultations.',
     role: 'Sole developer',
     keyFacts: [
       { value: '2', label: 'languages: Nepali and English' },
@@ -655,8 +665,7 @@ export const projects: Project[] = [
     context: 'Data Construct',
     tagline:
       'A marketplace for sports academies to sell more, managers to track better and parents to search easier.',
-    cardSummary:
-      'Academies juggle nets, coaches, equipment and players across overlapping schedules. I built iCaptain’s academy management and booking engine, which cannot double-book a slot.',
+    cardSummary: 'Sports academy management with a booking engine that can’t double-book.',
     role: 'Full stack developer: built the platform end to end, from schema design to responsive UI',
     keyFacts: [
       { value: '30+', label: 'API endpoints designed' },

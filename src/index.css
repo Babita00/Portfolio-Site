@@ -4,6 +4,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
@@ -11,15 +12,23 @@
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    font-feature-settings: 'ss01', 'cv11';
   }
 
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-accent text-paper;
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper;
+  }
+
+  /* The disclosure marker is replaced by our own chevron. */
+  summary {
+    @apply cursor-pointer list-none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -45,11 +54,11 @@
     @apply font-mono text-[0.6875rem] uppercase tracking-label text-ink-muted;
   }
 
-  /* Faint blueprint grid used behind the hero and section intros. */
+  /* Faint blueprint grid used behind the hero and page headers. */
   .blueprint {
     background-image:
-      linear-gradient(to right, rgb(24 24 27 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(24 24 27 / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(243 241 234 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(243 241 234 / 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 }

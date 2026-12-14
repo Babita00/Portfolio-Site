@@ -1,116 +1,143 @@
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { education, experience } from '../../data/experience';
+import { useState, type ReactNode } from 'react';
+import { certification, education, experience, timelineTracks } from '../../data/experience';
 import { projects } from '../../data/projects';
+import type { TimelineTrackId } from '../../types/experience';
+import type { ProjectContext } from '../../types/project';
+import { ExperienceTimeline } from '../experience/ExperienceTimeline';
+import { ProjectChip } from '../projects/ProjectChip';
 import { Reveal } from '../ui/Reveal';
-import { SectionHeading } from '../ui/SectionHeading';
+import { Section } from '../ui/Section';
 import { SiteLinkItem } from '../ui/SiteLinkItem';
+import { Stagger, StaggerItem } from '../ui/Stagger';
 
-const independentProjects = projects.filter((project) => project.context === 'Independent build');
+const markerStyles: Record<TimelineTrackId, string> = {
+  education: 'bg-line-strong',
+  work: 'bg-accent',
+};
 
+/** Studies and the job on one timeline, with the detail of each below it. Pointing at either side highlights its partner. */
 export function Experience() {
+  const [activeTrack, setActiveTrack] = useState<TimelineTrackId | null>(null);
+
   return (
-    <section id="experience" className="page-x py-24 sm:py-32" aria-labelledby="experience-title">
-      <SectionHeading id="experience-title" index="03" label="Experience" title="Where the work happened." />
+    <Section id="experience" title="Experience" className="border-y border-line bg-paper-card">
+      <Reveal className="mt-10 sm:mt-12">
+        <ExperienceTimeline tracks={timelineTracks} activeTrack={activeTrack} onActiveTrackChange={setActiveTrack} />
+      </Reveal>
 
-      <ol className="mt-14">
-        {experience.map((entry) => (
-          <li key={entry.organization}>
-            <Reveal className="grid gap-6 border-t border-line py-10 lg:grid-cols-12 lg:gap-8">
-              <div className="lg:col-span-3">
-                <p className="font-mono text-xs text-ink-muted">{entry.period}</p>
-                <h3 className="mt-2 text-xl font-semibold">{entry.organization}</h3>
-                <p className="mt-1 text-sm text-ink-muted">{entry.location}</p>
-              </div>
+      <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <TrackDetail
+          track="work"
+          activeTrack={activeTrack}
+          onActiveTrackChange={setActiveTrack}
+          period={experience.period}
+          title={experience.organization}
+          className="lg:col-span-7"
+        >
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
+            {experience.progression.map((title, index) => (
+              <span key={title} className="flex items-center gap-2">
+                {index > 0 && <ArrowRight size={15} className="text-accent" aria-label="then" />}
+                <span className={index === experience.progression.length - 1 ? 'text-ink' : 'text-ink-muted'}>{title}</span>
+              </span>
+            ))}
+          </p>
 
-              <div className="lg:col-span-9">
-                <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
-                  {entry.progression.map((title, index) => (
-                    <span key={title} className="flex items-center gap-2">
-                      {index > 0 && <ArrowRight size={14} className="text-accent" aria-label="then" />}
-                      <span className={index === entry.progression.length - 1 ? 'text-ink' : 'text-ink-muted'}>{title}</span>
-                    </span>
-                  ))}
-                </p>
-                <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">{entry.summary}</p>
+          <Stagger className="mt-5 grid gap-3 sm:grid-cols-2">
+            {experience.highlights.map((highlight) => (
+              <StaggerItem
+                key={highlight}
+                className="rounded-xl border border-line bg-paper p-4 text-[0.9375rem] leading-snug text-ink-soft transition-colors duration-300 hover:border-accent/50 hover:text-ink"
+              >
+                {highlight}
+              </StaggerItem>
+            ))}
+          </Stagger>
 
-                <div className="mt-8 grid gap-8 md:grid-cols-2">
-                  {entry.projects.map((project) => (
-                    <div key={project.slug} className={project.points.length === 1 ? 'md:col-span-2' : undefined}>
-                      <Link to={`/work/${project.slug}`} className="group inline-flex items-center gap-2 font-medium transition-colors hover:text-accent">
-                        {project.name}
-                        <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                      </Link>
-                      <ul className="mt-3 space-y-2.5 text-[0.9375rem] leading-snug text-ink-soft">
-                        {project.points.map((point) => (
-                          <li key={point} className="flex gap-3">
-                            <span className="mt-[0.5em] h-px w-3 shrink-0 bg-ink-faint" aria-hidden="true" />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+          <div className="mt-6">
+            <ProjectChips context="Data Construct" />
+          </div>
 
-                {entry.review && (
-                  <div className="mt-10 rounded-lg border border-line bg-paper-card p-5 sm:p-6">
-                    <h4 className="font-medium">{entry.review.title}</h4>
-                    <p className="mt-1.5 text-[0.9375rem] leading-snug text-ink-soft">{entry.review.description}</p>
-                    <ul className="mt-5 grid gap-5 md:grid-cols-2">
-                      {entry.review.systems.map((system) => (
-                        <li key={system.site.href} className="border-t border-line pt-4">
-                          <p className="font-medium">{system.name}</p>
-                          <p className="mt-1 text-sm text-ink-muted">{system.client}</p>
-                          <div className="mt-2">
-                            <SiteLinkItem site={system.site} />
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </Reveal>
-          </li>
+          <Stagger className="mt-6 flex flex-wrap gap-x-10 gap-y-4" aria-label={experience.review.title}>
+            {experience.review.systems.map((system) => (
+              <StaggerItem key={system.site.href}>
+                <SiteLinkItem site={system.site} />
+                <p className="mt-0.5 text-sm text-ink-muted">{system.client}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </TrackDetail>
+
+        <div className="space-y-10 lg:col-span-5">
+          <TrackDetail
+            track="education"
+            activeTrack={activeTrack}
+            onActiveTrackChange={setActiveTrack}
+            period={education.period}
+            title="Education"
+          >
+            <p className="font-semibold">{education.degree}</p>
+            <p className="mt-1 text-ink-muted">{education.school}</p>
+            <p className="mt-5 font-semibold">{certification.name}</p>
+            <p className="mt-1 text-ink-muted">Certification</p>
+          </TrackDetail>
+
+          <Reveal>
+            <p className="label">Alongside the job</p>
+            <h3 className="mt-2 text-2xl font-bold tracking-tight">Independent builds</h3>
+            <div className="mt-4">
+              <ProjectChips context="Independent build" />
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+interface TrackDetailProps {
+  track: TimelineTrackId;
+  activeTrack: TimelineTrackId | null;
+  onActiveTrackChange: (track: TimelineTrackId | null) => void;
+  period: string;
+  title: string;
+  children: ReactNode;
+  className?: string;
+}
+
+/** The written detail of one bar of the timeline. It dims while the other bar is being pointed at. */
+function TrackDetail({ track, activeTrack, onActiveTrackChange, period, title, children, className = '' }: TrackDetailProps) {
+  const isDimmed = activeTrack !== null && activeTrack !== track;
+
+  return (
+    <div
+      className={`transition-opacity duration-300 ${isDimmed ? 'opacity-40' : ''} ${className}`}
+      onMouseEnter={() => onActiveTrackChange(track)}
+      onMouseLeave={() => onActiveTrackChange(null)}
+    >
+      <Reveal>
+        <p className="flex items-center gap-2.5 text-sm font-semibold text-ink-soft">
+          <span className={`h-3 w-3 rounded-sm ${markerStyles[track]}`} aria-hidden="true" />
+          {period}
+        </p>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{title}</h3>
+      </Reveal>
+      <div className="mt-2">{children}</div>
+    </div>
+  );
+}
+
+function ProjectChips({ context }: { context: ProjectContext }) {
+  return (
+    <Stagger className="flex flex-wrap gap-2">
+      {projects
+        .filter((project) => project.context === context)
+        .map((project) => (
+          <StaggerItem key={project.slug}>
+            <ProjectChip project={project} />
+          </StaggerItem>
         ))}
-
-        <li>
-          <Reveal className="grid gap-6 border-t border-line py-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-3">
-              <p className="font-mono text-xs text-ink-muted">Ongoing</p>
-              <h3 className="mt-2 text-xl font-semibold">Independent work</h3>
-              <p className="mt-1 text-sm text-ink-muted">Solo builds, end to end</p>
-            </div>
-            <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-9">
-              {independentProjects.map((project) => (
-                <li key={project.slug}>
-                  <Link
-                    to={`/work/${project.slug}`}
-                    className="group block h-full rounded-md border border-line p-4 transition-colors hover:border-ink"
-                  >
-                    <p className="font-medium group-hover:text-accent">{project.title}</p>
-                    <p className="mt-1.5 text-sm leading-snug text-ink-muted">{project.category}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </li>
-
-        <li>
-          <Reveal className="grid gap-6 border-y border-line py-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-3">
-              <p className="font-mono text-xs text-ink-muted">{education.period}</p>
-              <h3 className="mt-2 text-xl font-semibold">Education</h3>
-            </div>
-            <div className="lg:col-span-9">
-              <p className="font-medium">{education.degree}</p>
-              <p className="mt-1 text-ink-soft">{education.school}</p>
-            </div>
-          </Reveal>
-        </li>
-      </ol>
-    </section>
+    </Stagger>
   );
 }
