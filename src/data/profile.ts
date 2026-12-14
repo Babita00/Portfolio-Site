@@ -1,4 +1,4 @@
-import cvUrl from "../assets/Babita_Awasthi_CV.pdf";
+import cvUrl from "../assets/Babita Awasthi CV.pdf";
 
 export const profile = {
   name: "Babita Awasthi",
