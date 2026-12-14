@@ -33,7 +33,7 @@ export const skillGroups: SkillGroup[] = [
     items: ["React Hook Form", "Zod", "TanStack Query"],
   },
   {
-    title: "Tools",
+    title: "DevOps",
     items: ["Git", "GitHub", "Docker"],
   },
 ];

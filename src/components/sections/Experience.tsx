@@ -69,28 +69,19 @@ export function Experience() {
           </Stagger>
         </TrackDetail>
 
-        <div className="space-y-10 lg:col-span-5">
-          <TrackDetail
-            track="education"
-            activeTrack={activeTrack}
-            onActiveTrackChange={setActiveTrack}
-            period={education.period}
-            title="Education"
-          >
-            <p className="font-semibold">{education.degree}</p>
-            <p className="mt-1 text-ink-muted">{education.school}</p>
-            <p className="mt-5 font-semibold">{certification.name}</p>
-            <p className="mt-1 text-ink-muted">Certification</p>
-          </TrackDetail>
-
-          <Reveal>
-            <p className="label">Alongside the job</p>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight">Independent builds</h3>
-            <div className="mt-4">
-              <ProjectChips context="Independent build" />
-            </div>
-          </Reveal>
-        </div>
+        <TrackDetail
+          track="education"
+          activeTrack={activeTrack}
+          onActiveTrackChange={setActiveTrack}
+          period={education.period}
+          title="Education"
+          className="lg:col-span-5"
+        >
+          <p className="font-semibold">{education.degree}</p>
+          <p className="mt-1 text-ink-muted">{education.school}</p>
+          <p className="mt-5 font-semibold">{certification.name}</p>
+          <p className="mt-1 text-ink-muted">Certification</p>
+        </TrackDetail>
       </div>
     </Section>
   );

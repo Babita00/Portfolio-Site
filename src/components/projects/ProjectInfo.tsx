@@ -49,7 +49,7 @@ export function ProjectInfo({ project, featured, index, tone }: ProjectInfoProps
           to={caseStudyPath}
           className={`group/cta inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors duration-200 ${styles.button}`}
         >
-          View case study
+          Further Details
           <ArrowRight size={16} className="transition-transform duration-200 group-hover/cta:translate-x-1" aria-hidden="true" />
           <span className="sr-only">: {project.title}</span>
         </Link>
