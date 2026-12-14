@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-/** Scrolls to the hash target after navigation, or to the top when changing pages. */
+/**
+ * Scrolls to the hash target after navigation, or to the top when changing pages.
+ * It runs on every navigation (each has its own `key`), so clicking a link to the section already in the address bar scrolls there again.
+ */
 export function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { hash, key } = useLocation();
 
   useEffect(() => {
     if (!hash) {
@@ -16,7 +19,7 @@ export function ScrollManager() {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  }, [pathname, hash]);
+  }, [hash, key]);
 
   return null;
 }

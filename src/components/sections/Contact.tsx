@@ -1,114 +1,53 @@
-import { ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { FileText, Github, Linkedin } from 'lucide-react';
 import { profile } from '../../data/profile';
+import { ContactRow } from '../contact/ContactRow';
+import { ContactVisual } from '../contact/ContactVisual';
+import { EmailContact } from '../contact/EmailContact';
 import { Reveal } from '../ui/Reveal';
 import { Section } from '../ui/Section';
+import { Stagger, StaggerItem } from '../ui/Stagger';
 
-type CopyState = 'idle' | 'copied' | 'failed';
-
-const channels = [
-  { label: 'GitHub', handle: 'Babita00', href: profile.github, icon: Github },
-  { label: 'LinkedIn', handle: 'in/babita-asth', href: profile.linkedin, icon: Linkedin },
-] as const;
+const links = [
+  { label: 'GitHub', detail: 'Babita00', href: profile.github, icon: Github, downloadName: null },
+  { label: 'LinkedIn', detail: 'in/babita-asth', href: profile.linkedin, icon: Linkedin, downloadName: null },
+  { label: 'Download CV', detail: 'PDF', href: profile.cv.href, icon: FileText, downloadName: profile.cv.fileName },
+];
 
 export function Contact() {
-  const [copyState, setCopyState] = useState<CopyState>('idle');
-
-  useEffect(() => {
-    if (copyState === 'idle') return;
-    const timeout = window.setTimeout(() => setCopyState('idle'), 2400);
-    return () => window.clearTimeout(timeout);
-  }, [copyState]);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopyState('copied');
-    } catch {
-      setCopyState('failed');
-    }
-  };
-
   return (
     <Section
       id="contact"
-      title="Have a product that needs building?"
-      intro="I’m open to full stack roles and freelance projects. Email is the quickest way to reach me."
       titleSize="large"
+      eyebrow={
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-line-strong py-1.5 pl-3 pr-4 text-xs font-semibold text-ink-soft">
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60 [animation-duration:2.4s] motion-reduce:hidden" />
+            <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+          Open to opportunities
+        </p>
+      }
+      title={
+        <>
+          Have an interesting idea? <span className="block text-accent">Let’s build it together.</span>
+        </>
+      }
+      intro="I’m open to full stack roles, freelance projects and interesting product ideas, and I enjoy working with ambitious teams. Email is the quickest way to reach me."
+      visual={<ContactVisual />}
     >
-      <Reveal delay={0.1} className="mt-12 grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="label">Email</p>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-3 break-all text-xl font-bold tracking-tight text-ink transition-colors hover:text-accent sm:text-3xl"
-            >
-              <Mail size={28} className="hidden shrink-0 sm:block" aria-hidden="true" />
-              {profile.email}
-            </a>
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-2 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
-            >
-              {copyState === 'copied' ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-              {copyState === 'copied' ? 'Copied' : 'Copy'}
-            </button>
-            <span role="status" aria-live="polite" className="text-xs text-ink-muted">
-              {copyState === 'copied' && <span className="sr-only">Email address copied to clipboard</span>}
-              {copyState === 'failed' && 'Copy failed. Select the address instead.'}
-            </span>
-          </div>
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent('Hello from your portfolio')}`}
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent-hover"
-          >
-            Write me an email
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
+      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="lg:col-span-7">
+          <EmailContact email={profile.email} />
+        </Reveal>
 
-        <ul className="divide-y divide-line border-y border-line lg:col-span-5">
-          {channels.map(({ label, handle, href, icon: Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-accent"
-              >
-                <span className="flex items-center gap-3">
-                  <Icon size={18} aria-hidden="true" />
-                  <span className="font-medium">{label}</span>
-                </span>
-                <span className="flex items-center gap-2 font-mono text-xs text-ink-muted group-hover:text-accent">
-                  {handle}
-                  <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
+        <Stagger className="divide-y divide-line border-y border-line lg:col-span-5">
+          {links.map((link) => (
+            <StaggerItem key={link.label}>
+              <ContactRow {...link} />
+            </StaggerItem>
           ))}
-          <li>
-            <a
-              href={profile.cv.href}
-              download={profile.cv.fileName}
-              className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-accent"
-            >
-              <span className="flex items-center gap-3">
-                <FileText size={18} aria-hidden="true" />
-                <span className="font-medium">CV</span>
-              </span>
-              <span className="flex items-center gap-2 font-mono text-xs text-ink-muted group-hover:text-accent">
-                PDF
-                <Download size={14} className="transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-              </span>
-              <span className="sr-only">(download)</span>
-            </a>
-          </li>
-        </ul>
-      </Reveal>
+        </Stagger>
+      </div>
     </Section>
   );
 }
