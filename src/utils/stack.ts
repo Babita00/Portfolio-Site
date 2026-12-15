@@ -1,7 +1,7 @@
 import type { ProjectStack, StackLayer } from '../types/project';
 
 /** Display order of stack layers. */
-export const stackLayers: readonly StackLayer[] = ['Frontend', 'Backend', 'Data', 'AI & media', 'Cloud & tooling'];
+export const stackLayers: readonly StackLayer[] = ['Frontend', 'Backend', 'Database', 'AI & media', 'Infrastructure & tools'];
 
 /** Present layers of a stack in display order, optionally limited to the first `limit` layers. */
 export function stackEntries(stack: ProjectStack, limit: number = stackLayers.length): Array<[StackLayer, string[]]> {

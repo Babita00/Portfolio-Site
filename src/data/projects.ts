@@ -1,5 +1,6 @@
 import prepboxLanding from "../assets/projects/prepbox-landing.webp";
 import interviewForYouHome from "../assets/projects/interviewforyou.png";
+import interviewForYouLanding from "../assets/projects/interviewLandingPage.png";
 import grahamantraHome from "../assets/projects/grahamantra-home.webp";
 import icrPipeline from "../assets/projects/incountryrepresentative.png";
 import icrTrend from "../assets/projects/incountryrepresentative-trend.png";
@@ -7,7 +8,7 @@ import icrOutcomes from "../assets/projects/incountryrepresentative-outcomes.png
 import globalSathiDashboard from "../assets/projects/globalsathi.png";
 import heiNexusHome from "../assets/projects/heinexus-home.webp";
 import icaptainHome from "../assets/projects/icaptain-home.webp";
-import type { Project, SiteLink } from "../types/project";
+import type { Project, Repository, SiteLink } from "../types/project";
 
 const icrSite: SiteLink = {
   label: "incountryrepresentative.com",
@@ -21,8 +22,15 @@ const globalSathiSite: SiteLink = {
   available: true,
 };
 
-/** One repository holds In-Country Representative, Global Sathi and Interview For You. */
-const uggRepository = "https://github.com/Babita00/ugg-platform";
+/** What passes between In-Country Representative and Interview For You. */
+const interviewIntegration = [
+  "Student invitations",
+  "Quota allocation",
+  "Interview access",
+];
+
+/** One private repository holds In-Country Representative, Global Sathi and Interview For You. */
+const uggRepository: Repository = { visibility: "private" };
 
 export const projects: Project[] = [
   {
@@ -30,21 +38,15 @@ export const projects: Project[] = [
     title: "In-Country Representative & Global Sathi",
     category: "Multi-tenant SaaS / Study-abroad CRM",
     context: "Independent build",
-    tagline:
-      "A multi-tenant platform for study-abroad agencies: a white-label CRM for every agency, and the head-office console that connects them all to foreign universities.",
+    summary:
+      "A multi-tenant SaaS platform connecting study-abroad agencies with universities. In-Country Representative gives each agency a branded CRM to manage inquiries, leads, applications, documents and commissions, while Global Sathi provides the head-office console for university catalogues, agency approvals and application reviews. Both platforms share one backend and database, replacing fragmented paper-based workflows, spreadsheets and manual coordination.",
     cardSummary:
       "A white-label CRM for study-abroad agencies, and the head-office console that links them to universities.",
     role: "Sole developer: both Next.js apps, the shared NestJS API, the database and deployment",
-    keyFacts: [],
-    highlights: [
-      "Agency CRM: public inquiry forms, leads, a 4-step application wizard, documents, chat, staff and commissions",
-      "Head-office console: one global university catalog, application review and agency approvals",
-      "Permission-based access (4 agency roles, 9 permissions) enforced on both the API and the UI",
-    ],
+    coreTech: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "TypeScript", "Fly.io", "Cloudflare R2"],
     stack: {
       Frontend: [
         "Next.js",
-        "React",
         "TypeScript",
         "Tailwind CSS",
         "shadcn/ui",
@@ -54,8 +56,8 @@ export const projects: Project[] = [
         "Recharts",
       ],
       Backend: ["NestJS", "Node.js", "Express.js", "Passport JWT", "REST API"],
-      Data: ["PostgreSQL", "Prisma"],
-      "Cloud & tooling": [
+      Database: ["PostgreSQL", "Prisma"],
+      "Infrastructure & tools": [
         "Docker",
         "Fly.io",
         "GitHub Actions",
@@ -68,6 +70,20 @@ export const projects: Project[] = [
     },
     sites: [icrSite, globalSathiSite],
     repository: uggRepository,
+    related: {
+      slug: "interview-for-you",
+      note: "In-Country Representative integrates with Interview For You, an independently developed AI interview preparation platform. Agencies invite their students and allocate interview quotas from the CRM; students then use Interview For You on its own to record mock interviews and receive AI evaluation reports. The integration connects application management with interview preparation without merging the two products or their platforms.",
+      integration: interviewIntegration,
+    },
+    ecosystem: {
+      description: "Study-abroad CRM and head-office management platform",
+      areas: [
+        "Agency management",
+        "Student management",
+        "Application processing",
+        "Interview quotas",
+      ],
+    },
     featured: {
       summary:
         "A white-label vertical CRM and operations platform connecting education consultancies, students, and universities for study abroad applications.",
@@ -109,147 +125,342 @@ export const projects: Project[] = [
         height: 410,
       },
     ],
-    overview:
-      "A multi-tenant SaaS platform for study-abroad agencies, run by Universal University Group. In-Country Representative is a white-label CRM where each agency, on its own subdomain, handles inquiries, leads, applications, documents, staff, commissions and processing. Global Sathi is the head-office console: it owns the university and course catalog, reviews every agency’s applications, approves agencies and talks to them through a chat thread on each application. Both run on one NestJS API and one PostgreSQL database in a single monorepo.",
-    problem:
-      "Each agency ran on its own mix of paper intake forms, spreadsheets, WhatsApp, email and university portals. Two agencies representing the same university kept different copies of its entry rules, eligibility was checked by hand, offer letter, COE and visa progress lived in email threads, re-uploaded documents overwrote old ones, and commission rates arrived in PDFs that went out of date. Head office could not see how many agencies, students or applications existed, or vet a new agency before it went live.",
-    users: [
-      "Head-office super admins who own the catalog, review applications and approve agencies",
-      "Agency owners (Consultancy Admin) with full control of their agency",
-      "Agency staff with scoped roles: Application Manager, Receptionist and Finance Manager",
-      "Students, who fill in an agency’s public inquiry form without logging in",
-    ],
-    responsibilities: [
-      "Designed and built the agency app, the admin app and the shared API on my own, in one pnpm and Turborepo monorepo",
-      "Designed the PostgreSQL data model in Prisma: about 30 models, 20 enums and 48 migrations",
-      "Built authentication, permission-based access control and strict tenant isolation",
-      "Set up Docker deployments to Fly.io through GitHub Actions, with a preview environment for every pull request",
-    ],
     platforms: [
       {
         name: "In-Country Representative",
         site: icrSite,
         audience: "Agency owners and staff",
         purpose:
-          "A white-labell CRM where each agency runs its whole business on its own subdomain.",
-        features: [
-          "Email-OTP sign-up and a 4-step registration wizard, held at Pending until head office approves",
-          "Public 3-step inquiry form per agency (link or office QR code) that creates leads without retyping",
-          "Leads with counsellor assignment, call logs and statuses",
-          "Course search filtered by a student’s GPA, gap years, work experience and English test bands",
-          "4-step application wizard with server-saved drafts and 9 document categories",
-          "Offer letter, COE and visa tracking, an 8-stage pipeline dashboard, staff management and commission rates",
-        ],
+          "The CRM each agency runs its business on, branded with the agency's own colours and logo.",
       },
       {
         name: "Global Sathi",
         site: globalSathiSite,
         audience: "Head-office super admins",
         purpose:
-          "Platform administration for incountryrepresentative.com: the one mediator between agencies and universities.",
-        features: [
-          "Platform dashboard with consultancy, student and application totals",
-          "Agency registration approval (single or bulk) and a separate commission-access approval",
-          "Global university and course catalog with per-degree eligibility rules and course overrides",
-          "Two-gate duplicate protection for universities and courses",
-          "Application review: approve or reject each document, then accept, reject or reopen",
-          "Commission publishing by university, level, intake and year, with CSV export",
+          "The head-office console and the one mediator between every agency and the universities.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Inquiry to application",
+        description: "Turn public inquiries into tracked leads and structured applications.",
+        icon: "inbox",
+        tags: ["3-step inquiry form", "4-step wizard", "Saved drafts"],
+      },
+      {
+        title: "Head-office approvals",
+        description: "Review agency registrations, application documents and commission access.",
+        icon: "shield",
+        tags: ["Document-level review", "Bulk approval"],
+      },
+      {
+        title: "Offer and visa tracking",
+        description: "Track offer letters, COEs and visa decisions after acceptance.",
+        icon: "route",
+        tags: ["29 statuses", "Chat per application"],
+        previewIndex: 3,
+      },
+      {
+        title: "Pipeline analytics",
+        description: "Monitor eight application stages with filters and monthly trends.",
+        icon: "chart",
+        tags: ["8 stages", "6 filters"],
+        previewIndex: 2,
+      },
+    ],
+    challenges: [
+      {
+        title: "Multi-tenant security and agency isolation",
+        problem: "Every agency shares the same database. A user could try to reach another agency's student records by changing an id in an API request, and four staff roles need different access.",
+        decision: "Enforce isolation and permissions in the backend, and treat frontend checks as a convenience only.",
+        implementation: "The API resolves the agency, role and approval status from the database on every request. Each record lookup is scoped by both record id and agency id, so another agency's record returns 404. A shared permission map drives the API guard and the UI menus, and the guard denies any route that declares no permission.",
+        evidence: "A spec fails the build when a route lacks its guards. An HTTP role matrix covers each role, including a token with a stale role. Real-PostgreSQL tests confirm that cross-agency access is rejected.",
+        story: {
+          tag: "Security",
+          summary: "Every agency shares infrastructure, but its users must only reach their own students and applications.",
+          visual: { kind: "flow", steps: [{ label: "Authenticated request", detail: "User, role and agency loaded from the database" }, { label: "Permission guard", detail: "Role and permission checked; denies by default" }, { label: "Agency-scoped query", detail: "Record id + agency id" }], result: "Authorised data, or 404" },
+          facts: ["4 agency roles", "9 permissions", "API + UI enforcement"],
+          outcome: "A role change applies on the next request. Cross-agency access is rejected in HTTP tests and in tests against a real PostgreSQL database.",
+        },
+      },
+      {
+        title: "From duplicated agency records to one canonical catalogue",
+        problem: "Universities were owned per agency. Two agencies representing the same university kept separate copies that drifted apart, and deleting an agency deleted its universities.",
+        decision: "Consolidate duplicated universities into canonical records owned by head office, while preserving each agency's associations and dependent data.",
+        implementation: "A hand-written migration merged duplicates onto a canonical record, kept each agency's link to it and repointed all child rows. It was rehearsed on a scratch database seeded with deliberate collisions. New entries now pass a unique index on a normalised name, country and city, and a similarity warning.",
+        evidence: "Every agency kept its links. HTTP tests guard the change: reintroducing agency-owned creation fails the suite.",
+        story: {
+          tag: "Data architecture",
+          summary: "Each agency kept its own copy of the same universities, and the copies drifted apart.",
+          visual: { kind: "beforeAfter", before: { heading: "Agency-owned copies", boxes: [{ label: "University X", detail: "Agency A's copy" }, { label: "University X", detail: "Agency B's copy" }], caption: "Separate records drift apart." }, after: { heading: "Global catalogue", boxes: [{ label: "University X", detail: "Canonical record" }, { label: "Agency A link" }, { label: "Agency B link" }], caption: "One record, with agency associations." } },
+          facts: ["Hand-written migration", "Normalised uniqueness", "Regression tests"],
+          outcome: "Head office owns the catalogue, and every agency kept its links to it.",
+        },
+      },
+      {
+        title: "Eliminating a critical infrastructure dependency",
+        problem: "Redis handled authentication sessions, sign-up and password-reset codes, and rate limiting, and the global rate limiter called it on every request. When the hosted Redis account was suspended, requests across the application started failing.",
+        decision: "Remove Redis from authentication and keep this short-lived state in the PostgreSQL database the platform already depends on.",
+        implementation: "Replaced seven categories of short-lived authentication state with three PostgreSQL tables. Rate limits update in one atomic INSERT … ON CONFLICT … RETURNING statement. A refresh token is consumed by deleting it, which prevents reuse. Codes are stored as hashes only, and expired rows are removed on the next write.",
+        evidence: "Removed the external Redis dependency from the authentication flow, leaving one fewer service to run. The full authentication flow was verified against the real API with Redis stopped.",
+        story: {
+          tag: "Reliability",
+          summary: "When the hosted Redis account was suspended, requests across the application started failing.",
+          visual: { kind: "split", isLeftRemoved: true, connector: "moved to", left: { heading: "Redis (removed)", boxes: [{ label: "Sessions" }, { label: "Sign-up and reset codes" }, { label: "Lockouts and code limits" }], caption: "An external service on the path of every request." }, right: { heading: "PostgreSQL tables", boxes: [{ label: "RefreshToken", detail: "Consumed by deleting it" }, { label: "AuthCode", detail: "Stored as hashes" }, { label: "AuthRateLimit", detail: "Atomic upsert" }], caption: "Inside the database the platform already runs on." } },
+          facts: ["7 kinds of state", "3 tables", "No cron job"],
+          outcome: "Authentication no longer depends on Redis, and the platform runs one fewer external service. The full flow was verified with Redis stopped.",
+        },
+      },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "icr",
+          name: "In-Country Representative",
+          tech: "Next.js · agency app",
+          role: "Leads, applications, documents, staff, commissions",
+          tier: "Clients",
+        },
+        {
+          id: "gs",
+          name: "Global Sathi",
+          tech: "Next.js · head-office app",
+          role: "Catalogue, application review, agency approvals",
+          tier: "Clients",
+        },
+        {
+          id: "api",
+          name: "Shared API",
+          tech: "NestJS · Fly.io",
+          role: "Permission guards, agency-scoped queries, email outbox",
+          tier: "Services",
+        },
+        {
+          id: "db",
+          name: "PostgreSQL",
+          tech: "Prisma · Neon",
+          role: "One database for both apps",
+          tier: "Data & integrations",
+        },
+        {
+          id: "r2",
+          name: "Cloudflare R2",
+          tech: "S3 API",
+          role: "Application and agency documents",
+          tier: "Data & integrations",
+          isExternal: true,
+        },
+        {
+          id: "ses",
+          name: "AWS SES",
+          tech: "SMTP",
+          role: "Codes, notifications, forwarded email",
+          tier: "Data & integrations",
+          isExternal: true,
+        },
+        {
+          id: "whatsapp",
+          name: "WhatsApp Cloud API",
+          tech: "HTTPS",
+          role: "Campaign messages",
+          tier: "Data & integrations",
+          isExternal: true,
+        },
+        {
+          id: "interview",
+          name: "Interview For You",
+          tech: "Reached through one integration endpoint",
+          role: "Recorded mock interviews and AI evaluation",
+          tier: "Data & integrations",
+          externalParts: ["Next.js app", "FastAPI service", "Own PostgreSQL database"],
+        },
+      ],
+      links: [
+        { from: "icr", to: "api", label: "REST with JWT, agency routes" },
+        { from: "gs", to: "api", label: "REST with JWT, /admin routes only" },
+        {
+          from: "api",
+          to: "db",
+          label: "Prisma; every agency query scoped by agency",
+        },
+        {
+          from: "api",
+          to: "r2",
+          label:
+            "Uploads go through the API; private files by 5-minute signed URL",
+        },
+        {
+          from: "api",
+          to: "ses",
+          label: "Transactional outbox with retries",
+        },
+        {
+          from: "api",
+          to: "whatsapp",
+          label: "Campaign messages sent by head office",
+        },
+        {
+          from: "api",
+          to: "interview",
+          label: "Server-to-server /internal routes with a shared service key",
+        },
+      ],
+    },
+    outcomes: [
+      "Both platforms are live in production, served by one shared API.",
+      "Authentication runs on PostgreSQL alone, with no external Redis dependency.",
+      "Database migrations run as a release step, so a failing migration stops the deploy and the old version keeps serving.",
+    ],
+    validation: [
+      "Local benchmark, not a production figure: with 20,000 applications and 50,000 leads, every dashboard and list query had a median under 45 ms on a local PostgreSQL database.",
+      "Tenant isolation is tested at three levels: route guards, an HTTP role matrix and real-database tests with two agencies.",
+    ],
+    stats: [
+      { value: "4", label: "agency roles" },
+      { value: "9", label: "permissions" },
+      { value: "8", label: "pipeline stages" },
+      { value: "29", label: "processing statuses" },
+      { value: "62", label: "database models" },
+      { value: "85", label: "API test files" },
+      { value: "1,459", label: "API test cases" },
+      { value: "< 45 ms", label: "median query time in a local benchmark at 20,000 applications" },
+    ],
+    statsAsOf: "15 December 2026",
+    deepDive: [
+      {
+        title: "Architecture and security",
+        topics: [
+          {
+            title: "Why two apps and one API",
+            points: [
+              "Agencies and head office are different audiences with different trust levels, so each gets its own deployable Next.js app. Both call one NestJS REST API, which holds every business rule once.",
+              "The agency app carries the public surface (landing page, registration, the inquiry form) and a permission-based model. The head-office app has only a login route and a single role check. One app would need both models in every route guard and menu.",
+              "Cross-agency code (agency approval, bulk email, all-agency lists) never ships in the agency bundle, and each app has its own origin, cookies and CORS entry.",
+              "Each app has its own Dockerfile and deploy pipeline, so a head-office release cannot break live agencies.",
+              "The API is organised by business module. In each module the agency controller and the admin controller sit side by side and share selects, mappers and validators, so a domain rule lives once and only the access path differs.",
+              "Shared packages in one pnpm and Turborepo monorepo hold the database schema, permissions and pure domain rules, the API client and the UI components. A feature that touches both apps ships bottom-up in one pull request, and a shared change that breaks either app fails the build.",
+            ],
+          },
+          {
+            title: "Tenant isolation in detail",
+            points: [
+              "The JWT strategy loads the user's role, agency and agency approval status on each request, before any controller runs. No agency request carries an agency id in its body, query or headers, and validation rejects unknown fields.",
+              "Three layers, in order: a valid token (401), then the role's permission and an approved agency (403), then the agency filter inside the query.",
+              "Ids sent inside a request body (staff, university, application) must also resolve inside the caller's agency.",
+              "The UI permission check is for experience only; the API is the authority.",
+              "Deactivating a staff member deletes their refresh tokens, and the current access token stops working on the next request.",
+            ],
+          },
+          {
+            title: "Database design and queries",
+            points: [
+              "Leads and applications belong to an agency and carry its id. Countries, universities and courses form one global catalogue, which an agency reaches through the countries it operates in, so a new university is visible to the right agencies at once.",
+              "Every dashboard panel uses one filter builder. It starts from the agency and adds a condition for each parameter sent (year, country, intake, university, stream, dates), so the numbers on one screen always agree. The grouped queries run in parallel.",
+              "Eligibility search resolves a course's criteria from the course or from the university's per-degree defaults, and never excludes a student when nothing is stated.",
+              "Every list is paginated with a capped page size, and composite indexes are shaped for specific queries, such as (stage, occurredAt) for the dashboard and (status, nextAttemptAt) for the outbox.",
+            ],
+          },
         ],
       },
-    ],
-    features: [
       {
-        title: "Inquiry form to lead",
-        description:
-          "Each agency shares a public form by link or QR code. Students fill in personal, academic and destination details in three steps, and the result lands as a lead that staff assign, call and track.",
+        title: "Business workflows and data integrity",
+        topics: [
+          {
+            title: "Application lifecycle and revision history",
+            points: [
+              "An application moves through Draft, Submitted, Under review, Accepted and Rejected, and each later step is gated on the one before it.",
+              "Submission is validated on the server: required documents, file types, and that the course belongs to the university. Drafts are saved on the server step by step.",
+              "Head office approves or rejects each document, then accepts, rejects or reopens the application. The offer letter, COE and visa tracks (29 statuses) stay locked until acceptance.",
+              "Two edits to the same application run one after the other behind a row lock, and an application cannot be edited after a decision.",
+              "Every edit after submission becomes a numbered revision with before and after values, and a replaced file is archived, never deleted.",
+              "Each pipeline stage is recorded once per application, enforced by a unique index, and dated when it happened. Rows that point at a user keep a name snapshot, so the history survives a deleted account.",
+            ],
+          },
+          {
+            title: "University catalogue consolidation",
+            points: [
+              "Universities were owned per agency: two agencies representing the same university kept diverging copies, and deleting an agency deleted its universities.",
+              "A hand-written migration merged duplicates onto one canonical record, kept each agency's link to it, and repointed all child rows. It was rehearsed on a scratch database seeded with deliberate collisions.",
+              "New entries pass two gates. A unique index on a normalised key (lowercased, accents and punctuation removed) blocks exact duplicates, even when two admins save at the same moment. A similarity score that expands abbreviations returns a warning the admin can override.",
+              "The normalised city is stored as an empty string, never null, because Postgres treats nulls as distinct in a unique index.",
+            ],
+          },
+        ],
       },
       {
-        title: "Eligibility search",
-        description:
-          "One click turns a lead’s academic profile into course filters. Universities set rules per degree (GPA or percentage, gap years, qualification, work experience, English bands) and courses can override them.",
+        title: "Reliability and performance",
+        topics: [
+          {
+            title: "Email outbox internals",
+            points: [
+              "Problem: Notification emails could be lost during a mail provider failure or a server restart, and sent twice after a retried request.",
+              "Decision: Use a transactional outbox in PostgreSQL, instead of sending inside the request or adding a separate queue service.",
+              "Implementation: Each email is saved in the same transaction as the change that triggers it, then sent in the background. An idempotency key per event prevents duplicate queueing. Workers claim rows with FOR UPDATE SKIP LOCKED. Failures retry up to five times with increasing waits, and stale locks are recovered after five minutes.",
+              "Evidence: Unit tests cover the retry rules and real-database tests cover the outbox and scheduling. After a restart, queued and scheduled emails resume, because all state is in the database.",
+              "The queue is a PostgreSQL table and the worker runs inside the API. A request starts a send pass in the background and does not wait for it.",
+              "Retries wait 1 minute, 5 minutes, 15 minutes, then 1 hour. Permanent errors fail at once, the error text is kept, and an admin can requeue a failed email from the log.",
+              "After a restart, queued rows are sent on boot, a row stuck in sending is reclaimed once its lock is 5 minutes old, and the next-due timer is rebuilt from the database.",
+              "Each row records its status, attempts, last error, sent time and who caused the email.",
+            ],
+          },
+          {
+            title: "Diagnosing database compute exhaustion",
+            points: [
+              "Challenge: a fixed 15-second polling loop in the email outbox kept the serverless PostgreSQL database awake and used up its monthly compute allowance, although each query was fast.",
+              "Approach: replaced fixed polling with scheduling from the data. After each pass the worker sets one timer for the earliest pending email and stays idle when nothing is due.",
+              "Result: no database queries during idle periods, with scheduled delivery and restart recovery unchanged.",
+            ],
+          },
+          {
+            title: "Measured query performance",
+            points: [
+              "Method: the real dashboard service and the lead and application list queries, run against a throwaway PostgreSQL database with every migration applied and 20,000 applications, 50,000 leads and 66,400 stage events across 50 agencies. Each case ran 30 times after 3 warm-up runs, on 15 December 2026.",
+              "For an agency holding a quarter of the data (5,000 applications, 12,500 leads), median times were: dashboard pipeline 9.9 ms, or 2.8 ms with country, intake and year filters; dashboard insights 21.2 ms; application list 5.2 ms and application search 16.2 ms; lead list 11.5 ms and lead search 41.4 ms.",
+              "The application list uses its indexes well: page 1 took under 0.1 ms in the database, and search scans only the agency's own rows.",
+              "Finding: lead queries read the whole lead table, because it has no index on the agency. A trial index on the test database cut lead search from 41.4 to 34.2 ms for this large agency, and helps an ordinary agency far more, because the index skips almost every other agency's rows. The index was then added as a migration.",
+              "Finding: with no filter, the pipeline query for a large agency scans every stage event on the platform, so its cost grows with the whole platform, not only the agency.",
+              "Limits: these are database call times on a local machine, and they moved by up to 2x between runs. Full API response times, production conditions, uploads and concurrent load have not been measured yet.",
+            ],
+          },
+        ],
       },
       {
-        title: "Applications with full history",
-        description:
-          "A 4-step wizard saves drafts on the server, so work resumes on any device. Every edit after submission becomes a numbered revision with before and after values, and replaced files are archived, never deleted.",
+        title: "Quality and operations",
+        topics: [
+          {
+            title: "Testing strategy",
+            points: [
+              "How to read the counts: a test file groups related test cases. The 85 API test files hold 1,459 cases and run on every pull request. A further 20 files run only against a real PostgreSQL database and are counted separately. The two frontends have 79 test files, and the schema has 74 migrations.",
+              "Unit tests cover pure rules (name normalisation, eligibility, deadlines, commission maths) and services with a mocked database. Frontend tests cover utilities, mappers and route permissions per role.",
+              "HTTP tests boot real controllers, guards and the JWT strategy and send real requests for a matrix of roles against endpoints.",
+              "Real-database tests run against Postgres with real migrations and constraints, covering agency approval, processing tracks, messages, the email outbox and country access.",
+              "A spec walks every controller and fails the build if a route lacks its guards or a declared permission.",
+            ],
+          },
+          {
+            title: "Deployment and operations",
+            points: [
+              "The API and the two apps deploy separately as Docker images on Fly.io through GitHub Actions, only when their code or a shared package changed.",
+              "A deploy runs only if tests pass, and a smoke check then calls the live API through to the database.",
+              "Migrations run as the release command, before new code gets traffic. Schema changes follow expand, backfill, contract, and are rehearsed on a throwaway database and on the dev environment first.",
+              "A Zod schema validates the environment at boot, so the API refuses to start with a missing or malformed variable. Secrets live in the host's secret store, never in the repository.",
+            ],
+          },
+          {
+            title: "Engineering trade-offs",
+            points: [
+              "Tenant filtering is applied per query through small scope helpers, not by database row-level security or a Prisma extension. That is explicit and easy to review, but a new query can forget it, so the tests are the safety net.",
+              "Loading the user on every request costs one lookup per request: correctness over a saved query.",
+              "Email delivery is at-least-once, not exactly-once: a crash after the mail server accepts an email, but before the row is marked sent, sends it again.",
+              "API response types are declared per app, not generated from the API, because the two apps see different projections of the same record. The compiler does not check them against the API.",
+              "Offset pagination and substring search are fine at measured volumes: a deep page read 12,000 rows to return 50 in about 18 ms. Cursor pagination and a trigram index are the next steps if the data grows.",
+              "The real-database tests run by hand, not yet in CI, and there are no browser end-to-end tests yet.",
+              "Monitoring is logs, health checks and the post-deploy smoke check. Error tracking with alerts is the next addition.",
+            ],
+          },
+        ],
       },
-      {
-        title: "Offer letter, COE and visa tracking",
-        description:
-          "Once head office accepts an application, three tracks with 29 statuses open, with files, notes and history. Either side can upload first, and both see the same timeline.",
-      },
-      {
-        title: "Pipeline dashboard",
-        description:
-          "Stage tiles from submitted through offer, fee paid, CAS and visa, filterable by year, country, intake, university, stream and date, with a monthly trend, visa conversion, the largest drop-off, visa outcomes and applications by intake. Counts come from an append-only event log dated when each stage really happened.",
-      },
-      {
-        title: "Chat on every application",
-        description:
-          "One thread per application between the agency and head office, with attachments, read receipts and unread counts.",
-      },
-      {
-        title: "Commissions",
-        description:
-          "One published rate per university, level, intake and year, net or gross, with conditions. Agencies see rates only after head office approves their commission access.",
-      },
-      {
-        title: "Interview invites",
-        description:
-          "Agencies invite one student, or up to 20 at once, to a recorded mock interview on Interview For You and read the results in the CRM.",
-      },
-    ],
-    frontend: [
-      "Two separate Next.js 16 App Router bundles on React 19, so no admin code ships to agencies and no agency code ships to admin. Each has its own session cookies.",
-      "A shared design system package built on base-ui and shadcn/ui, with a reusable data table, breadcrumbs, tabs and Recharts charts.",
-      "A typed API client package with automatic token refresh and typed errors, used with TanStack Query v5.",
-      "React Hook Form with Zod 4 for long multi-step forms, including region-specific checks such as Nepal phone numbers.",
-      "Sorting, filtering and pagination run on the server, with list state kept in the URL.",
-      "Images and PDFs are compressed in the browser before upload.",
-    ],
-    backend: [
-      "NestJS 11 on Express 5, organised into modules for identity and access, agency registration, admin, leads, applications, universities, courses, commissions, staff, uploads and interviews.",
-      "PostgreSQL 16 through Prisma 7: about 30 models, 20 enums and 48 migrations, with hand-written data migrations where needed.",
-      "Three security layers: a Next.js route guard, a JWT guard, then role and permission guards.",
-      "Tenant isolation: every agency query is scoped by agency inside the where clause, so guessing another agency’s id returns nothing. The super admin can only use dedicated /admin routes.",
-      "Auth state lives in Postgres: single-use, rotating refresh tokens, hashed one-time codes, and atomic rate limits in one INSERT … ON CONFLICT … RETURNING query.",
-      "bcrypt password hashing, sanitised rich text, files stored in Cloudflare R2, email through AWS SES, and zip downloads of all of an application’s documents.",
-      "Docker images deployed to Fly.io by GitHub Actions (install, generate, test, build, deploy, smoke check), with a preview app for every pull request that tears itself down when the pull request closes.",
-    ],
-    decisions: [
-      {
-        challenge:
-          "Many agencies share one database, and none may see another’s students.",
-        decision:
-          "The caller’s agency is resolved on every request and applied inside each query. The super admin has no agency, so it is refused on agency routes and works only through /admin endpoints, in a separate app with separate cookies.",
-      },
-      {
-        challenge: "A hidden button and an open endpoint must never disagree.",
-        decision:
-          "One role-to-permission map in a shared config package is read by both the API guards and the UI. A route-coverage test fails any new route that does not declare a permission, alongside 121 end-to-end access tests.",
-      },
-      {
-        challenge: "Each agency kept its own copy of the same universities.",
-        decision:
-          "One global catalog owned by head office, protected by a normalized unique index on name, country and city plus a similarity warning. A hand-written migration merged existing duplicates without losing any agency’s links.",
-      },
-      {
-        challenge:
-          "Dashboard numbers have to be trustworthy and answer questions later.",
-        decision:
-          "Stages are written to an append-only event log dated when each stage happened, not when it was typed in.",
-      },
-      {
-        challenge: "A paid Redis service existed only to hold auth state.",
-        decision:
-          "Refresh tokens, one-time codes and rate limits moved into Postgres with atomic SQL, which removed the paid dependency.",
-      },
-    ],
-    outcomes: [
-      "Both platforms are live and served by one production API.",
-      "121 end-to-end access-control tests plus 121 route-coverage tests that fail any unprotected route.",
-      "Removed a paid Redis dependency by moving auth state into Postgres.",
-      "Every pull request that touches a frontend gets its own preview deployment.",
     ],
   },
   {
@@ -257,20 +468,15 @@ export const projects: Project[] = [
     title: "Interview For You",
     category: "AI interview practice",
     context: "Independent build",
-    tagline:
-      "Recorded video mock interviews for study-abroad credibility and visa checks, scored afterwards by an AI judge.",
-    cardSummary: "Recorded mock visa interviews, scored 0–100 by an AI judge.",
+    summary:
+      "An AI-powered interview preparation platform for students preparing for university admission and student-visa interviews. Students complete timed, recorded mock interviews and receive a structured AI evaluation with a 0–100 practice readiness score, skill-level feedback and inconsistencies identified against their application profile. Built as an independent platform, it also integrates with In-Country Representative, so agencies can invite students and allocate interview quotas from their CRM.",
+    cardSummary:
+      "Recorded mock interviews with a structured AI evaluation and a 0–100 practice readiness score.",
     role: "Sole developer: Next.js frontend, FastAPI service, AI scoring and deployment",
-    keyFacts: [],
-    highlights: [
-      "Timed, one-take video answers with a spoken-phrase liveness check",
-      "AI scoring where the model grades each skill and code computes the final score",
-      "Question selection matched to each student, using vector search over a question bank",
-    ],
+    coreTech: ["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Deepgram", "Cloudflare R2"],
     stack: {
       Frontend: [
         "Next.js",
-        "React",
         "TypeScript",
         "Tailwind CSS",
         "TanStack Query",
@@ -279,9 +485,9 @@ export const projects: Project[] = [
         "Web Speech API",
       ],
       Backend: ["FastAPI", "Python", "SQLAlchemy", "Alembic", "Pydantic"],
-      Data: ["PostgreSQL", "pgvector"],
-      "AI & media": ["Anthropic SDK", "Deepgram", "RAG"],
-      "Cloud & tooling": [
+      Database: ["PostgreSQL", "pgvector"],
+      "AI & media": ["Anthropic SDK", "Deepgram"],
+      "Infrastructure & tools": [
         "Docker",
         "Fly.io",
         "Cloudflare R2",
@@ -298,12 +504,34 @@ export const projects: Project[] = [
       },
     ],
     repository: uggRepository,
+    related: {
+      slug: "international-education",
+      note: "Interview For You is an independent product with its own accounts, service and database, not a module of In-Country Representative. The two are integrated: agencies on In-Country Representative invite their students and allocate interview quotas, and students then prepare on Interview For You on their own.",
+      integration: interviewIntegration,
+    },
+    ecosystem: {
+      description: "Independent AI-powered interview preparation platform",
+      areas: [
+        "Interview sessions",
+        "Video recording",
+        "AI evaluation",
+        "Performance reports",
+      ],
+    },
     featured: {
       summary:
         "An AI-powered interview preparation platform where students practise recorded mock visa interviews and receive AI-generated evaluations and reports.",
       stack: ["Next.js", "FastAPI", "PostgreSQL"],
     },
     previews: [
+      {
+        src: interviewForYouLanding,
+        alt: "Interview For You landing page with the headline “Prepare Smarter. Speak Confidently. Ace Your Interview.”, beside a UK pre-CAS interview window showing question 4 of 14 with a one-minute timer, a recording candidate and a sample report scoring 63 out of 100 with skill scores",
+        caption: "Live product: public landing page with the interview room and a sample report",
+        address: "interviewforyou.com",
+        width: 1810,
+        height: 859,
+      },
       {
         src: interviewForYouHome,
         alt: "Interview For You home screen with the headline “Master Your Admissions & Visa Interviews” and a button to start interview preparation",
@@ -313,120 +541,267 @@ export const projects: Project[] = [
         height: 582,
       },
     ],
-    overview:
-      "Interview For You is a practice platform for study-abroad credibility interviews, such as the pre-CAS checks UK universities run and student-visa interviews. A student records a timed video interview built from real question patterns, and an AI judge scores it afterwards against a weighted rubric. The student gets a readiness score, feedback per skill, red flags and contradictions with their own declared facts. No AI runs while the student is answering.",
-    problem:
-      "Credibility interviews decide whether a student gets a CAS or a visa, yet most students practise by reading question lists. Real interviews are timed, recorded and allow one take. Counsellors can only mock-interview a few students a week, feedback like “be more confident” is not actionable, contradictions with the student’s own application go unnoticed, and agencies cannot see which students are ready.",
-    users: [
-      "Students who sign up on their own",
-      "Students invited by their agency from In-Country Representative",
-      "Admins who approve accounts and review recorded interviews",
-      "Agency counsellors, who invite students and read results inside the agency CRM",
-    ],
-    responsibilities: [
-      "Built the Next.js student app and admin console, and the FastAPI interview service with its own database",
-      "Designed the recorded-interview flow, the question selection and the scoring engine",
-      "Integrated speech-to-text, video storage and the AI judge behind swappable provider interfaces",
-      "Connected it to the agency CRM through server-to-server invite APIs",
-      "Deployed it with Docker on Fly.io",
-    ],
-    features: [
+    capabilities: [
       {
-        title: "Two interview types",
-        description:
-          "University admission (up to 18 questions) and student visa (up to 15), for the UK, Australia, Canada and New Zealand. Each has its own rubric, questions and context form on the same engine.",
+        title: "Profile-based interviews",
+        description: "Set up a profile once, and every interview is built from it.",
+        icon: "user",
+        tags: ["University admission", "Student visa", "4 countries"],
       },
       {
-        title: "Profile set up once",
-        description:
-          "A 5-step profile records offers, fees, academics, English scores, funding and any visa refusals. It is frozen onto each interview, so answers can be checked against it.",
+        title: "One-take interview room",
+        description: "Answer timed questions on camera, as in the real interview.",
+        icon: "video",
+        tags: ["Timed answers", "Liveness check"],
       },
       {
-        title: "Recorded interview room",
-        description:
-          "Each question is read aloud during a prep countdown, then recording starts and stops on its own when the answer window ends. Usually one take per question.",
+        title: "Practice readiness report",
+        description: "See a 0–100 practice readiness score with feedback for each skill.",
+        icon: "report",
+        tags: ["Evidence per skill", "Progress chart", "PDF export"],
       },
       {
-        title: "Liveness check",
-        description:
-          "Each interview opens with a random 3-word phrase the student must say on camera, so a pre-recorded video cannot pass.",
-      },
-      {
-        title: "Readiness report",
-        description:
-          "A 0–100 score and band, a 1–5 score with evidence and a tip for each skill, focus areas ranked by points to recover, red flags and contradictions. Downloadable as a PDF.",
-      },
-      {
-        title: "History and progress",
-        description:
-          "Past interviews and a trend chart of the readiness score and each skill over time.",
-      },
-      {
-        title: "Admin console",
-        description:
-          "Platform stats and an interview funnel, account approval, role management, review of any recorded interview, and a switch into a student’s view.",
-      },
-      {
-        title: "Agency invites",
-        description:
-          "Agencies invite one student or up to 20 at once from In-Country Representative, and only see results for students they invited.",
+        title: "Agency invitations",
+        description: "Agencies invite students and allocate interview quotas from their CRM.",
+        icon: "link",
+        tags: ["Up to 20 per invite", "Consent-based results"],
       },
     ],
-    frontend: [
-      "Next.js App Router with React 19 and TypeScript, using TanStack Query for server state and Zod for forms.",
-      "MediaRecorder captures each answer in the best format the browser supports, in 1-second chunks, so a crashed tab does not lose a whole answer.",
-      "The camera and microphone are opened once and held for the whole interview, and the Web Speech API reads each question aloud.",
-      "A background upload queue sends answers one at a time with progress, up to 3 retries and backoff. The interview completes only once every upload has landed.",
-      "Report, history and progress pages, with a print stylesheet for PDF export.",
-    ],
-    backend: [
-      "A separate FastAPI service in Python 3.11, with SQLAlchemy 2 async, asyncpg, Pydantic v2 and 16 Alembic migrations.",
-      "Its own accounts: argon2 password hashing, HS256 JWTs, 6-digit email verification codes and an admin approval gate.",
-      "Question selection with RAG: questions are embedded in pgvector and ranked by similarity to the student’s context, with a fallback to tag filtering if embeddings are down.",
-      "Deepgram speech-to-text with word timings for pace and filler words. Videos are stored in Cloudflare R2 and purged after 7 days, while transcripts and scores are kept.",
-      "Scoring makes one structured call to the AI judge (Kimi through the Anthropic SDK). Every AI call is logged with tokens and latency.",
-      "Server-to-server /internal routes, protected by a shared secret, let the agency CRM create and invite students.",
-      "Docker images on Fly.io, with PostgreSQL and pgvector on Neon.",
-    ],
-    decisions: [
+    challenges: [
       {
-        challenge: "AI scores must be reproducible and explainable.",
-        decision:
-          "The model only grades each skill from 1 to 5 with evidence. All maths (the 0–100 score, bands and focus areas) runs in code, so the same grades always give the same score.",
+        title: "Building a structured AI evaluation engine",
+        problem: "A practice readiness score must mean the same thing every time and be explainable. A language model asked for a final score gives neither. The reasoning model's hidden thinking could also exhaust the token limit and cut the report off mid-way.",
+        decision: "Limit the model to judging individual skills with evidence, and calculate everything else in application code.",
+        implementation: "Each interview type has a weighted rubric. In a structured call, the model grades each skill from 1 to 5 and quotes the evidence. Application code then calculates the 0–100 score, the band and the focus areas. The student's profile is frozen when the interview starts, and the model lists answers that contradict it. Contradictions are requested only when a profile exists, so none are invented.",
+        evidence: "The same grades always produce the same score. In a real scoring run, a full 16-question transcript used 3,951 of 8,000 tokens and parsed cleanly. A response that reaches the token limit becomes a clear error, never a broken report.",
+        story: {
+          tag: "AI evaluation",
+          summary: "A practice readiness score must be repeatable and explainable. A model asked for a final score guarantees neither.",
+          visual: { kind: "split", connector: "grades", left: { heading: "AI model", boxes: [{ label: "Grades each skill from 1 to 5" }, { label: "Quotes the evidence" }, { label: "Lists contradictions with the profile" }], caption: "Judgement only, in a structured call." }, right: { heading: "Application code", boxes: [{ label: "Weighted 0–100 score" }, { label: "Readiness band" }, { label: "Focus areas, ranked" }], caption: "Deterministic: the same grades give the same score." } },
+          facts: ["Rubric per interview type", "8,000-token limit", "Every AI call logged"],
+          outcome: "The same grades always produce the same practice readiness score, and a truncated response becomes a clear error.",
+        },
       },
       {
-        challenge: "A pre-recorded or stand-in video should not pass.",
-        decision:
-          "A random 3-word phrase per session is checked against the transcript; at least 2 of the 3 words must match.",
+        title: "Reliable video interview processing",
+        problem: "A recorded answer cannot be retaken. A failed upload, a transcription error or a crashed tab at question 15 must not cost the student the interview.",
+        decision: "Treat every answer as its own unit of work, and never let a later stage destroy what an earlier stage saved.",
+        implementation: "The browser records in 1-second chunks, so a crashed tab loses little. Each answer uploads in the background as soon as it is submitted, in order, with up to 3 retries. The service transcribes the answer and stores the video. If transcription or storage fails, it keeps what it has and marks only that answer as failed. The interview completes after every upload lands, and scoring then runs once as a separate step.",
+        evidence: "Tests cover a transcription failure that keeps the video and an AI failure that returns a clean error. A crash costs at most the answer being recorded.",
+        story: {
+          tag: "Media pipeline",
+          summary: "A recorded answer cannot be retaken, so no later stage may destroy what an earlier stage saved.",
+          visual: { kind: "flow", steps: [{ label: "Record", detail: "1-second chunks" }, { label: "Upload", detail: "In order, up to 3 retries" }, { label: "Transcribe", detail: "A failure keeps the video" }, { label: "Store", detail: "Video to object storage" }, { label: "Score", detail: "Once, after every upload lands" }], result: "Report" },
+          facts: ["One take per question", "Failures isolated to one answer"],
+          outcome: "A crash costs at most the answer being recorded.",
+        },
       },
       {
-        challenge: "A crash at question 15 should not lose the interview.",
-        decision:
-          "Each answer uploads in the background as soon as it is submitted. If speech-to-text fails, the video is kept and the answer is marked failed, never a server error.",
-      },
-      {
-        challenge:
-          "Real interviews catch answers that contradict the application.",
-        decision:
-          "The profile is frozen at the start, and the judge lists every answer that contradicts it. Contradictions are only requested when a profile exists, so none are invented.",
-      },
-      {
-        challenge: "Memorised scripts hide how a student really performs.",
-        decision:
-          "2–3 off-topic wildcard questions are scattered through each interview and are not scored against the rubric.",
-      },
-      {
-        challenge:
-          "Testing against paid AI, speech and storage services is slow and costly.",
-        decision:
-          "Every provider has a fake version chosen by config, so the whole system and about 460 tests run offline.",
+        title: "Integrating independent products with secure quota enforcement",
+        problem: "Agencies invite students and read results from the CRM, but Interview For You is a separate product with its own database. The agency id on a session originally came from the client and could be forged. Simultaneous invites could also exceed an agency's approved quota.",
+        decision: "Keep the two systems independent. Connect them through server-to-server calls, and enforce ownership and quota inside the interview service.",
+        implementation: "The CRM calls the interview service with a shared service key; the browser never does. The databases share only an agency id. That id is stamped from the student's account, never from the request, and an agency's read of another agency's session returns 404. Agencies request a quota and an admin approves it in full or in part. Each allocation takes a PostgreSQL advisory lock on the agency inside the transaction.",
+        evidence: "In a concurrency test, 12 simultaneous requests for 3 interviews each ran against a quota of 10. 3 were accepted and 9 refused. With the lock disabled, all 12 were accepted.",
+        story: {
+          tag: "Integration security",
+          summary: "Two independent products share interview results without sharing a database.",
+          visual: { kind: "beforeAfter", before: { heading: "Trust in the client", boxes: [{ label: "Agency id sent in the request", detail: "Could be forged" }, { label: "Any student could list sessions", detail: "No ownership check" }], caption: "The original design." }, after: { heading: "Enforced in the service", boxes: [{ label: "Agency id stamped from the account" }, { label: "Ownership check on every student route" }, { label: "Quota guarded by an advisory lock" }], caption: "Another agency's session returns 404." } },
+          facts: ["Server-to-server calls", "Shared service key", "Separate databases"],
+          outcome: "In a concurrency test, 12 simultaneous requests ran against a quota of 10 interviews: 3 were accepted and 9 refused.",
+        },
       },
     ],
+    architecture: {
+      nodes: [
+        {
+          id: "web",
+          name: "Interview For You app",
+          tech: "Next.js",
+          role: "Profile, interview room, reports, admin console",
+          tier: "Clients",
+        },
+        {
+          id: "crm",
+          name: "In-Country Representative",
+          tech: "Calls the integration endpoint",
+          role: "Agency invitations, quotas and result viewing",
+          tier: "Clients",
+          externalParts: ["Two Next.js apps", "NestJS API", "Own PostgreSQL database"],
+        },
+        {
+          id: "service",
+          name: "Interview service",
+          tech: "FastAPI · Python",
+          role: "Sessions, question selection, transcription, scoring",
+          tier: "Services",
+        },
+        {
+          id: "db",
+          name: "PostgreSQL",
+          tech: "pgvector · Neon",
+          role: "Sessions, answers, scores, AI call log",
+          tier: "Data & integrations",
+        },
+        {
+          id: "r2",
+          name: "Cloudflare R2",
+          tech: "Object storage",
+          role: "Answer videos",
+          tier: "Data & integrations",
+          isExternal: true,
+        },
+        {
+          id: "stt",
+          name: "Deepgram",
+          tech: "Speech-to-text",
+          role: "Transcripts with word timings",
+          tier: "Data & integrations",
+          isExternal: true,
+        },
+        {
+          id: "judge",
+          name: "AI judge",
+          tech: "Kimi · Anthropic SDK",
+          role: "Grades each skill with evidence",
+          tier: "Data & integrations",
+          isExternal: true,
+        },
+      ],
+      links: [
+        {
+          from: "web",
+          to: "service",
+          label: "REST with JWT; each answer uploaded as it is submitted",
+        },
+        {
+          from: "crm",
+          to: "service",
+          label: "Server-to-server /internal routes with a shared service key",
+        },
+        { from: "service", to: "db", label: "SQLAlchemy (async)" },
+        {
+          from: "service",
+          to: "r2",
+          label: "Video stored after transcription; 1-hour signed URLs",
+        },
+        {
+          from: "service",
+          to: "stt",
+          label: "Once per answer, during the upload",
+        },
+        {
+          from: "service",
+          to: "judge",
+          label: "One structured call per interview, after it completes",
+        },
+      ],
+    },
     outcomes: [
-      "Live at interviewforyou.com.",
-      "About 460 backend tests that run fully offline.",
-      "The real scoring path was checked live: a full-length transcript used 3,951 of 8,000 tokens and parsed cleanly.",
-      "Agencies can invite up to 20 students at once from In-Country Representative.",
+      "Live at interviewforyou.com and connected to the agency CRM.",
+    ],
+    validation: [
+      "AI evaluation run: a full 16-question transcript was scored on the real path, using 3,951 of 8,000 tokens and parsing cleanly. This confirms the pipeline works; it is not a measure of scoring quality.",
+      "Concurrency test: of 12 simultaneous requests for 3 interviews each against a quota of 10, 3 were accepted and 9 refused.",
+    ],
+    stats: [
+      { value: "2", label: "interview types" },
+      { value: "4", label: "destination countries" },
+      { value: "1", label: "AI call per interview" },
+      { value: "555", label: "backend tests, run fully offline" },
+    ],
+    statsAsOf: "14 December 2026",
+    deepDive: [
+      {
+        title: "Interview lifecycle and video processing",
+        topics: [
+          {
+            title: "The interview pipeline, step by step",
+            points: [
+              "Start: the student consents, the profile is frozen onto the session, a liveness phrase is generated and the question set is built and frozen.",
+              "Question selection: questions are filtered by tags for the interview type and context, ranked by embedding similarity (vectors stored in pgvector, cosine ranking in Python) with variety, and fall back to tag filtering if the embedding provider is down.",
+              "Recording: MediaRecorder picks the best format the browser supports and records in 1-second chunks.",
+              "Upload: each answer goes to the FastAPI service as soon as it is submitted. Deepgram transcribes it within that request, with word timings for pace and filler words, and the video then goes to R2.",
+              "Completion: once every answer has landed, the session is marked complete and scoring starts as a background task inside the service. A request for the score joins that same task, so the judge is called once.",
+              "Report: score, band, skills, focus areas, red flags and contradictions, printable to PDF.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "AI evaluation and question selection",
+        topics: [
+          {
+            title: "AI evaluation",
+            points: [
+              "Each interview type has its own weighted rubric, questions and context form on the same engine.",
+              "One structured call to the AI judge (Kimi, through the Anthropic SDK) per interview. The model grades skills from 1 to 5 with evidence; code computes everything else.",
+              "Contradictions are only requested when a profile exists, so none are invented.",
+              "2–3 off-topic wildcard questions are scattered through each interview to get past memorised scripts, and are not scored against the rubric.",
+              "Every AI call is logged with tokens and latency.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Authentication, agency integration and quota enforcement",
+        topics: [
+          {
+            title: "Authentication and agency integration",
+            points: [
+              "The service has its own accounts: argon2 password hashing, HS256 JWTs, 6-digit email verification codes and an admin approval gate.",
+              "Agencies invite from an application in the CRM, one student or up to 20 at once. The invite emails a password the student must change at first login.",
+              "A student who signed up alone confirms the link to an agency through a signed email link; a student who already belongs to another agency is refused.",
+              "Viewing results needs the interview-results permission (Consultancy Admin and Application Manager), and interviews from before the referral stay hidden.",
+              "Agency interview quotas are requested, approved in full or in part by an admin, and enforced with a Postgres advisory lock held inside the transaction.",
+              "The two databases are separate; they share only the agency id.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Frontend, backend and data architecture",
+        topics: [
+          {
+            title: "Frontend architecture",
+            points: [
+              "Next.js App Router with React 19 and TypeScript, TanStack Query for server state and Zod for forms.",
+              "The camera and microphone are opened once and held for the whole interview, and the Web Speech API reads each question aloud.",
+              "A background upload queue sends answers one at a time with progress, up to 3 retries and backoff.",
+              "Report, history and progress pages, with a print stylesheet for PDF export. Admins get platform stats, an interview funnel, account approval, role management, review of any recorded interview and a “View as student” link.",
+            ],
+          },
+          {
+            title: "Backend and data",
+            points: [
+              "A separate FastAPI service with SQLAlchemy 2 async, asyncpg, Pydantic v2 and Alembic migrations.",
+              "PostgreSQL with pgvector on Neon holds sessions, answers, scores and the AI call log.",
+              "Videos are stored as object keys in R2 and served through 1-hour signed URLs. A 7-day video retention purge is written as an idempotent script; transcripts and scores are kept.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Deployment, testing and engineering trade-offs",
+        topics: [
+          {
+            title: "Deployment and testing",
+            points: [
+              "Docker images on Fly.io for the Next.js app and the FastAPI service, with production and development copies. Migrations run as the release command, and a health check follows every deploy.",
+              "GitHub Actions run ruff and pytest before deploying the service.",
+              "Speech-to-text, storage, embeddings and email each have a fake provider chosen by config, and the AI judge is faked at the test boundary, so the backend suite runs offline.",
+            ],
+          },
+          {
+            title: "Engineering trade-offs",
+            points: [
+              "Scoring runs as a background task inside the service, not on a separate queue or worker. That is simpler to operate, and a request for the score joins the running task so the judge is still called once.",
+              "Speech-to-text runs inside the upload request, so a slow transcription slows that upload. A failure there never loses the video.",
+              "Question similarity is ranked in application code; pgvector only stores the vectors.",
+              "The video retention purge is a script that needs an external scheduler.",
+            ],
+          },
+        ],
+      },
     ],
   },
   {
@@ -434,16 +809,11 @@ export const projects: Project[] = [
     title: "Prepbox",
     category: "Exam preparation",
     context: "Data Construct",
-    tagline:
-      "Timed mock tests for Nepal’s professional licence and entrance exams: engineering and medical licensing, IOE, CEE and more.",
+    summary:
+      "Timed mock tests for Nepal’s professional licence and entrance exams: engineering and medical licensing, IOE, CEE and more. Question banks alone do not prepare candidates for the time pressure and format of the real exam, so Prepbox runs full-length papers under exam-like conditions and keeps every attempt’s result.",
     cardSummary: "Timed mock tests for Nepal’s licence and entrance exams.",
     role: "Full Stack Developer on the Data Construct team",
-    keyFacts: [],
-    highlights: [
-      "Timed exam engine with a question navigator and automatic submission on timeout",
-      "Admin authoring for categories, subjects, tests and questions",
-      "Subscription packages paid through eSewa and Khalti",
-    ],
+    coreTech: ["React", "Vite", "Node.js", "Express.js", "Tailwind CSS"],
     stack: {
       Frontend: [
         "React",
@@ -469,83 +839,41 @@ export const projects: Project[] = [
         height: 900,
       },
     ],
-    overview:
-      "Prepbox is a mock-test platform where students sit practice exams for professional licences (engineering, medical) and entrance exams such as IOE and CEE. Tests run under timed, exam-like conditions and results are kept per attempt so candidates can see how they are progressing.",
-    problem:
-      "Question banks alone do not prepare candidates for the time pressure and format of the real exam. Candidates need full-length, timed papers in the right category, with results they can compare over time, and the platform team needs a way to publish and price that content.",
-    users: [
-      "Engineering and medical licence candidates",
-      "Students preparing for IOE, CEE and similar entrance exams",
-      "Administrators who author tests, manage subjects and handle subscriptions and payments",
-    ],
-    responsibilities: [
-      "Worked across the React frontend and the Express API as part of the Data Construct team",
-      "Built and maintained exam-taking and admin screens",
-      "Integrated API endpoints for tests, attempts, results and subscriptions",
-    ],
-    features: [
-      {
-        title: "Categories and subjects",
-        description:
-          "Tests are organised by exam category and subject so candidates find papers for their exact exam.",
-      },
+    capabilities: [
       {
         title: "Timed exam mode",
-        description:
-          "A countdown, a question navigator, a full-screen mode and a low-time warning. When time runs out the test is submitted automatically.",
-      },
-      {
-        title: "Question types and notation",
-        description:
-          "Multiple-choice and true/false questions, with KaTeX rendering for mathematical and scientific notation.",
+        description: "Sit full-length papers against a countdown, with a question navigator.",
+        icon: "timer",
+        tags: ["Auto-submit on timeout", "Full-screen mode"],
       },
       {
         title: "Attempts and results",
-        description:
-          "Every attempt is stored with its result so candidates can review performance over time.",
+        description: "Find papers by exam and subject, and review every past attempt.",
+        icon: "chart",
+        tags: ["Per-attempt results"],
       },
       {
-        title: "Subscriptions and payments",
-        description:
-          "Test packages are unlocked through subscriptions, paid with eSewa or Khalti. A free test is available to try.",
-      },
-      {
-        title: "Admin workspace",
-        description:
-          "Create and edit tests, add questions, and manage categories, subjects, users, payments and subscriptions.",
+        title: "Admin workspace and subscriptions",
+        description: "Author tests and questions, and sell test packages.",
+        icon: "settings",
+        tags: ["eSewa", "Khalti", "Free test"],
       },
     ],
-    frontend: [
-      "Single-page React app built with Vite and React Router, with separate student and admin route trees.",
-      "Exam screen state covering the countdown, answered and unanswered questions in the navigator, and the full-screen toggle.",
-      "KaTeX for rendering equations inside questions and options.",
-      "Zod-validated forms, including password rules for upper case, lower case and numbers, plus Google sign-in.",
-    ],
-    backend: [
-      "Express REST API (api.prepbox.net) with consistent success and message response envelopes.",
-      "Resources for authentication with refresh tokens, categories, subjects, tests, questions, attempts, results, subscriptions and payments.",
-      "Payment flows through Nepal’s eSewa and Khalti gateways.",
-    ],
-    decisions: [
+    challenges: [
       {
-        challenge: "Candidates must not lose an attempt when time runs out.",
-        decision:
-          "The client warns when time is running low and submits automatically on expiry, and the attempt is persisted so the result is available immediately afterwards.",
+        title: "Not losing an attempt when time runs out",
+        problem: "Candidates must not lose an attempt when the timer ends.",
+        implementation:
+          "The client warns when time is running low and submits automatically on expiry, and the attempt is persisted.",
+        evidence: "The result is available immediately after the test ends.",
       },
       {
-        challenge: "Engineering and medical questions are full of formulae.",
-        decision:
-          "Questions and options are rendered with KaTeX instead of images, keeping them searchable, editable and sharp.",
-      },
-      {
-        challenge: "Charging for content in a local market.",
-        decision:
-          "Subscriptions gate test packages and payments use the gateways candidates already have: eSewa and Khalti.",
-      },
-      {
-        challenge: "Publishing large volumes of exam content.",
-        decision:
-          "A structured authoring flow (category, subject, test, questions) in the admin workspace keeps content consistent as the catalogue grows.",
+        title: "Questions full of formulae",
+        problem:
+          "Engineering and medical questions are full of mathematical and scientific notation.",
+        implementation:
+          "Questions and options are rendered with KaTeX instead of images.",
+        evidence: "Equations stay searchable, editable and sharp.",
       },
     ],
     outcomes: ["Live at prepbox.net, with a free test available to new users."],
@@ -555,20 +883,15 @@ export const projects: Project[] = [
     title: "HEI Nexus",
     category: "Higher-education network",
     context: "Data Construct",
-    tagline:
-      "A multi-tenant platform connecting higher-education institutions across Nepal through grants, events, courses and recruitment.",
+    summary:
+      "A multi-tenant platform connecting higher-education institutions across Nepal through grants, events, courses and recruitment. Institutions used to share opportunities through scattered channels; HEI Nexus puts 8+ modules on one platform that keeps each institution’s data scoped and stays usable when every module is a large, filterable dataset.",
+
     cardSummary:
       "One network where 50+ institutions share grants, events, courses and jobs.",
     role: "Full stack developer: frontend architecture, search, data tables and API integration",
-    keyFacts: [],
-    highlights: [
-      "Multi-tenant system with 3-tier role-based access across 50+ institutions",
-      "Advanced search and filtering over 20+ REST endpoints",
-      "TanStack Table data layer and 20+ reusable components",
-    ],
+    coreTech: ["Next.js", "TypeScript", "TanStack Query", "TanStack Table", "Node.js"],
     stack: {
       Frontend: [
-        "React",
         "Next.js",
         "TypeScript",
         "TanStack Query",
@@ -594,85 +917,35 @@ export const projects: Project[] = [
         height: 900,
       },
     ],
-    overview:
-      "HEI Nexus is a digital platform connecting higher-education institutions across Nepal, where researchers, universities and students collaborate, share opportunities and find funding, courses and fellowships in one place. It is multi-tenant, with each institution operating inside a shared platform, and spans 8+ modules including Institutes, Grants, Vacancies, Events, Experts, Documents and Courses.",
-    problem:
-      "Institutions share opportunities and information through scattered channels. A shared platform has to serve many institutions and many roles at once, keep each tenant’s data properly scoped, and stay usable when every module is a large, filterable dataset.",
-    users: [
-      "Platform administrators overseeing the network",
-      "Institution administrators managing their institution’s presence and content",
-      "Institution members who browse and act on grants, events, courses and roles",
-    ],
-    responsibilities: [
-      "Built frontend modules of the multi-tenant platform with 3-tier role-based access",
-      "Designed and built advanced search and filtering",
-      "Integrated 20+ REST endpoints with React Query",
-      "Created the data-visualization layer and a library of reusable components",
-      "Led performance work using incremental rendering and memoization across major modules",
-    ],
-    features: [
+    capabilities: [
       {
-        title: "Institution and user management",
-        description:
-          "Tenants, users and roles managed with three tiers of access.",
+        title: "Multi-tenant access",
+        description: "Manage institutions, users and roles across the network.",
+        icon: "shield",
+        tags: ["3 access tiers"],
       },
       {
-        title: "Grants",
-        description:
-          "Funding opportunities published and discovered across the network.",
-      },
-      {
-        title: "Events & Programs",
-        description: "Events and programmes shared between institutions.",
-      },
-      {
-        title: "Course Catalog",
-        description:
-          "A searchable catalog of course offerings across institutions.",
-      },
-      {
-        title: "Recruitment",
-        description:
-          "Recruitment workflows for institutions hiring across the network.",
+        title: "Network modules",
+        description: "Share grants, events, courses, vacancies, experts and documents.",
+        icon: "layers",
+        tags: ["8+ modules"],
       },
       {
         title: "Search and data tables",
-        description:
-          "Every module is backed by searchable, sortable, paginated tables.",
+        description: "Search, sort and filter large datasets in every module.",
+        icon: "search",
+        tags: ["Server-side pagination", "Debounced search"],
       },
     ],
-    frontend: [
-      "Debounced search inputs, dynamic query building and filter state that persists across navigation.",
-      "React Query for caching and keeping data in sync across 20+ endpoints.",
-      "TanStack Table with server-side pagination, sorting and column management for datasets of 1,000+ records.",
-      "A library of 20+ reusable components that keeps tables, modals and tabbed layouts consistent across modules.",
-      "Incremental rendering and memoization on the heaviest screens.",
-    ],
-    backend: [
-      "Consumed 20+ REST endpoints, with role and tenant scoping enforced through the API.",
-      "Three-tier role-based access control reflected in both routes and rendered actions.",
-    ],
-    decisions: [
+    challenges: [
       {
-        challenge: "Many tenants and many roles in one interface.",
-        decision:
-          "Access rules are applied at route level and again when rendering actions, so users never see controls they cannot use.",
-      },
-      {
-        challenge: "Large datasets in every module.",
-        decision:
-          "Pagination and sorting run on the server, and tables only render the current page, which keeps 1,000+ record views responsive.",
-      },
-      {
-        challenge: "Search should feel instant without flooding the API.",
-        decision:
-          "Inputs are debounced, filter state is turned into stable query keys, and React Query serves cached results for repeated queries.",
-      },
-      {
-        challenge:
-          "Eight modules built by a team need to feel like one product.",
-        decision:
-          "A shared component and table layer, which reduced development time for new data views by about 40%.",
+        title: "Eight modules that feel like one product",
+        problem:
+          "Eight modules built by a team need consistent tables, modals and layouts.",
+        implementation:
+          "A shared library of 20+ components and a common table layer.",
+        evidence:
+          "About 40% less development time for new data views after the shared table layer was introduced.",
       },
     ],
     outcomes: [
@@ -686,16 +959,11 @@ export const projects: Project[] = [
     title: "Graha Mantra",
     category: "Consultation website",
     context: "Independent build",
-    tagline:
-      "A bilingual site for a Kathmandu astrology consultation centre: services, booking and a daily horoscope.",
+    summary:
+      "A bilingual site for a Jyotish (Vedic astrology) consultation centre in Kathmandu: services, booking and a daily horoscope. Most of the centre’s clients are Nepali speakers who used to book by phone, so the site reads naturally in Devanagari, explains services and prices clearly and turns visits into bookings.",
     cardSummary: "A Nepali–English site for booking astrology consultations.",
     role: "Sole developer",
-    keyFacts: [],
-    highlights: [
-      "Nepali and English language toggle",
-      "Service catalogue with consultation booking",
-      "Daily horoscope and reference tables",
-    ],
+    coreTech: ["Next.js", "Tailwind CSS", "Supabase"],
     stack: {
       Frontend: ["Next.js", "Tailwind CSS"],
       Backend: ["Supabase"],
@@ -707,7 +975,10 @@ export const projects: Project[] = [
         available: true,
       },
     ],
-    repository: "https://github.com/Babita00/Jyotish",
+    repository: {
+      visibility: "public",
+      href: "https://github.com/Babita00/Jyotish",
+    },
     previews: [
       {
         src: grahamantraHome,
@@ -718,48 +989,27 @@ export const projects: Project[] = [
         height: 900,
       },
     ],
-    overview:
-      "Graha Mantra is the website for a Jyotish (Vedic astrology) consultation centre in Kathmandu. Visitors can read about services and prices, book a consultation, check a daily horoscope by zodiac sign and use reference tables, in Nepali or English.",
-    problem:
-      "The centre’s clients are mostly Nepali speakers who book by phone. It needed a site that reads naturally in Devanagari, explains services and prices clearly and turns visits into bookings.",
-    users: [
-      "Clients in Nepal and abroad looking for consultations",
-      "The centre, which receives bookings and enquiries",
-    ],
-    responsibilities: [
-      "Built the site end to end",
-      "Set up Supabase for accounts and data",
-    ],
-    features: [
+    capabilities: [
       {
-        title: "Bilingual content",
-        description: "A Nepali and English toggle across the site.",
+        title: "Nepali first, English one tap away",
+        description: "Read the whole site in Nepali or English.",
+        icon: "globe",
+        tags: ["Devanagari typography"],
       },
       {
         title: "Services and booking",
-        description:
-          "Priced service cards with a booking page for consultations.",
+        description: "Compare priced services and book a consultation.",
+        icon: "calendar",
+        tags: ["Consultation booking"],
       },
       {
-        title: "Daily horoscope",
-        description: "A sign selector for the daily horoscope.",
-      },
-      {
-        title: "Reference tools",
-        description:
-          "Zodiac information, name-based zodiac tables, an hora table and a list of annual festivals.",
+        title: "Daily horoscope and reference tools",
+        description: "Check a daily horoscope by sign and use reference tables.",
+        icon: "table",
+        tags: ["Zodiac tables", "Hora table", "Festival list"],
       },
     ],
-    frontend: [
-      "Next.js with Tailwind CSS, with typography tuned for Devanagari script.",
-    ],
-    backend: ["Supabase for authentication and data."],
-    decisions: [
-      {
-        challenge: "Most visitors read Nepali first.",
-        decision: "Nepali is the default language, with English one tap away.",
-      },
-    ],
+    challenges: [],
     outcomes: ["Live at grahamantra.vercel.app."],
   },
   {
@@ -767,17 +1017,12 @@ export const projects: Project[] = [
     title: "iCaptain",
     category: "Sports academy platform",
     context: "Data Construct",
-    tagline:
-      "A marketplace for sports academies to sell more, managers to track better and parents to search easier.",
+    summary:
+      "A marketplace for sports academies to sell more, managers to track better and parents to search easier. I built the cricket academy management side: academy and player administration, and a booking engine where a slot is free only if the facility, the coach and the equipment all are, replacing phone and spreadsheet booking that double-booked slots.",
     cardSummary:
       "Sports academy management with a booking engine that can’t double-book.",
     role: "Full stack developer: built the platform end to end, from schema design to responsive UI",
-    keyFacts: [],
-    highlights: [
-      "Transactional booking engine that prevents double-bookings under concurrent requests",
-      "30+ REST endpoints with JWT authentication and role-based access control",
-      "Normalized, indexed PostgreSQL schema for academy, booking and user operations",
-    ],
+    coreTech: ["Next.js 14", "TypeScript", "Redux Toolkit Query", "Node.js", "Express.js", "PostgreSQL"],
     stack: {
       Frontend: [
         "Next.js 14",
@@ -789,7 +1034,7 @@ export const projects: Project[] = [
         "Zod",
       ],
       Backend: ["Node.js", "Express.js", "JWT", "REST API"],
-      Data: ["PostgreSQL"],
+      Database: ["PostgreSQL"],
     },
     sites: [
       {
@@ -808,86 +1053,38 @@ export const projects: Project[] = [
         height: 900,
       },
     ],
-    overview:
-      "iCaptain describes itself as “a powerful marketplace for sports academies to sell more, managers to track better and parents to search easier.” I built the cricket academy management side: academy and player administration, and a booking engine for sessions and facilities that accounts for staff and equipment availability and applies dynamic pricing.",
-    problem:
-      "An academy’s bookable time depends on several things at once: the facility, the coach and the equipment. Managed by phone and spreadsheet, slots get double-booked, availability goes stale and pricing is inconsistent. The academy needed one system of record for its operations and bookings.",
-    users: [
-      "Academy administrators managing players, staff, facilities and pricing",
-      "Coaches and staff whose availability determines which slots can be booked",
-      "Players booking sessions and facilities",
-    ],
-    responsibilities: [
-      "Owned end-to-end development, from database schema design to responsive UI",
-      "Designed the REST API (30+ endpoints) and the normalized PostgreSQL schema with indexing",
-      "Implemented JWT authentication, role-based access control and transactional SQL for bookings",
-      "Built the admin module and dashboard",
-    ],
-    features: [
-      {
-        title: "Academy and player management",
-        description:
-          "Create and manage academies, players and staff from one admin dashboard.",
-      },
-      {
-        title: "Time-slot generation",
-        description:
-          "Bookable slots are generated from facility schedules, so availability is always derived rather than typed in.",
-      },
+    capabilities: [
       {
         title: "Conflict-free booking",
-        description:
-          "Bookings check staff and equipment availability and resolve conflicts at the moment of booking, so the same slot cannot be sold twice.",
+        description: "Book sessions and facilities without double-booking.",
+        icon: "calendar",
+        tags: ["Transactional booking", "Dynamic pricing"],
       },
       {
-        title: "Dynamic pricing",
-        description:
-          "Prices are computed when a booking is made rather than fixed per slot.",
+        title: "Academy administration",
+        description: "Manage academies, players and staff from one dashboard.",
+        icon: "settings",
+        tags: ["Mobile-first"],
       },
       {
         title: "Role-based access",
-        description:
-          "Each role sees and can change only what it is responsible for.",
-      },
-      {
-        title: "Responsive admin dashboard",
-        description:
-          "Mobile-first dashboard with dynamic data tables, modal workflows and tabbed navigation.",
+        description: "Each role sees and changes only what it is responsible for.",
+        icon: "shield",
+        tags: ["JWT authentication"],
       },
     ],
-    frontend: [
-      "Next.js 14 with React and TypeScript.",
-      "Redux Toolkit Query for API caching and request de-duplication.",
-      "React Hook Form with Zod for validated create and edit flows.",
-      "A reusable Tailwind component layer shared across four core admin modules.",
-    ],
-    backend: [
-      "Express.js REST API with 30+ endpoints for academies, bookings and users.",
-      "Normalized PostgreSQL schema with indexes on the hot booking and availability queries.",
-      "JWT authentication and role-based authorization on every protected route.",
-      "Booking writes run inside database transactions.",
-    ],
-    decisions: [
+    challenges: [
       {
-        challenge: "Two people booking the same slot at the same moment.",
-        decision:
-          "Availability is re-checked and the booking is written inside a single PostgreSQL transaction, so concurrent requests for one slot cannot both succeed.",
-      },
-      {
-        challenge:
-          "A slot is only free if the facility, the coach and the equipment are all free.",
-        decision:
-          "The slot generator and booking engine evaluate staff and equipment availability together and resolve conflicts in real time.",
-      },
-      {
-        challenge:
-          "Keeping four admin modules consistent while building alone.",
-        decision:
-          "Shared form, table and modal components with schema-driven validation, so new modules reuse the same patterns.",
+        title: "Two people booking the same slot at once",
+        problem:
+          "Concurrent requests for the same slot could both succeed and double-book it.",
+        implementation:
+          "Availability is re-checked and the booking written inside a single PostgreSQL transaction.",
+        evidence: "Concurrent requests for one slot cannot both succeed.",
       },
     ],
     outcomes: [
-      "30+ REST endpoints on a normalized PostgreSQL schema.",
+      "30+ REST endpoints on a normalised PostgreSQL schema.",
       "Four core admin modules built on one shared component layer.",
     ],
   },

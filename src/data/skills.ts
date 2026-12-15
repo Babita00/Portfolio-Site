@@ -30,10 +30,27 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Libraries",
-    items: ["React Hook Form", "Zod", "TanStack Query"],
+    items: [
+      "React Hook Form",
+      "Zod",
+      "TanStack Query",
+      "shadcn/ui",
+      "Recharts",
+      "Jest",
+    ],
   },
   {
     title: "DevOps",
-    items: ["Git", "GitHub", "Docker"],
+    items: [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Docker",
+      "Fly.io",
+      "Cloudflare R2",
+      "AWS SES",
+      "Turborepo",
+      "pnpm",
+    ],
   },
 ];
